@@ -1,6 +1,4 @@
 -- 100 in 2027: shared database for Supabase.
--- Paste all of this into Supabase > SQL Editor > New query, then press Run.
--- The result at the bottom is your group's invite code. Safe to run again: nothing is wiped.
 
 create table if not exists public.crew (
   only_row boolean primary key default true check (only_row),
@@ -110,4 +108,3 @@ grant execute on function public.hundred_join(text, text), public.hundred_board(
   public.hundred_save(text, json), public.hundred_remove(text, text) to anon, authenticated;
 
 notify pgrst, 'reload schema';
-select code as invite_code from public.crew;
