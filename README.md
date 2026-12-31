@@ -18,12 +18,13 @@ To run it on your computer, serve the folder with `npx serve` and open the addre
 
 ## Use a different Supabase project
 
-Run the migration file in that project's SQL Editor, then change the two values in `config.js`.
+Run the migration files in that project's SQL Editor, in order, then change the two values in `config.js`.
 
 ## Good to know
 
 - Each player's key is stored in their browser. "Open my card on another phone" copies a private link that signs them in elsewhere. Someone who clears their browser without that link loses access to their card.
 - Friends can see each other's cards but can only change their own.
+- Profile pictures are cropped and shrunk on the player's device, then stored in the `players` table as small JPEGs.
 - To remove a player, delete their row from the `players` table in Supabase. Their entries go with it.
 - With the `config.js` values left empty, the app still works for one person and saves in that browser only.
 - AniList's terms restrict list and tracker services. Email contact@anilist.co before opening this to the public.

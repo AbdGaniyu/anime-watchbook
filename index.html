@@ -31,7 +31,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 <symbol id="i-race" viewBox="0 0 24 24"><path d="M4 21v-7h5v7M9.500 21V5h5v16M15 21v-10h5v10M3 21h18"/></symbol>
 <symbol id="i-done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.300 2.800 2.800L16 9.500"/></symbol>
 <symbol id="i-add" viewBox="0 0 24 24"><circle cx="9.500" cy="8" r="4"/><path d="M2.500 20c.5-4 3.300-6 7-6s6.500 2 7 6M19 7v6M16 10h6"/></symbol>
-<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 </defs></svg>
 
 <style>
@@ -39,10 +39,13 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px;max-width:1360px;margin:auto}
 h1{font:400 18px/1.1 var(--dela)}h1 span{color:var(--pk)}
 .logo{width:38px;height:38px;border-radius:50%;background:#d92455;box-shadow:inset 0 0 0 2px #d92455,inset 0 0 0 3.5px #fff;display:grid;place-items:center;font:400 11px/1 var(--dela);transform:rotate(-9deg);flex:none}
-#pills{display:flex;flex-wrap:wrap;gap:8px}.pill{display:inline-flex;align-items:center;gap:7px;background:var(--panel);border-radius:99px;padding:6px 13px;color:var(--soft);font-size:14px}.pill b{color:var(--ink);font-weight:600}.pill.up b,.up{color:var(--cy)}.pill.dn b,.dn{color:var(--pk)}
+#pills{display:flex;flex-wrap:wrap;gap:8px;order:3;width:100%}header>.row{flex:1}
+#meBtn{position:relative;padding:0;min-height:44px;width:44px;border-radius:50%;background:none;flex:none}#meBtn .av{width:44px;height:44px;font-size:15px}
+#meBtn u{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;background:var(--cy);color:#06222a;box-shadow:0 0 0 3px var(--bg);display:grid;place-items:center}#meBtn u svg{width:12px;height:12px;stroke-width:2.6}
+@media(min-width:640px){#pills{order:0;width:auto}}.pill{display:inline-flex;align-items:center;gap:7px;background:var(--panel);border-radius:99px;padding:6px 13px;color:var(--soft);font-size:14px}.pill b{color:var(--ink);font-weight:600}.pill.up b,.up{color:var(--cy)}.pill.dn b,.dn{color:var(--pk)}
 </style>
 <div id="note" hidden><div class="row"><span class="grow" id="noteText"></span><button id="noteBtn" type="button"></button></div></div>
-<header><div class="row"><span class="logo" aria-hidden="true">100</span><h1>100 anime in 2027</h1></div><div id="pills" hidden></div></header>
+<header><div class="row"><span class="logo" aria-hidden="true">100</span><h1>100 anime in 2027</h1></div><div id="pills" hidden></div><button id="meBtn" type="button" aria-label="Your profile picture" hidden></button></header>
 
 <style>
 #gate{max-width:480px;margin:12px auto 48px;display:grid;gap:16px}#gate h2{font:400 30px/1.1 var(--dela)}#gate label{display:grid;gap:6px}.wrap{padding-inline:16px}
@@ -102,7 +105,7 @@ nav{position:sticky;top:0;inset:auto;align-self:start;flex-direction:column;gap:
 </style>
 <div class="view" id="v-card">
   <section id="cardSec" class="pan" aria-label="Stamp card">
-    <div class="row" id="viewing" hidden style="margin-bottom:16px"><h2 class="grow" id="viewName"></h2><button class="line" id="back" type="button">Back to the race</button></div>
+    <div class="row" id="viewing" hidden style="margin-bottom:16px"><span id="viewFace"></span><h2 class="grow" id="viewName"></h2><button class="line" id="back" type="button">Back to the race</button></div>
     <div id="score"><div id="count"></div><p id="pace"></p></div>
     <div id="stamps"></div>
     <div id="under"><span class="soft" id="todayKey"></span><button class="line" id="shareBtn" type="button">Make a share image</button></div>
@@ -122,11 +125,11 @@ nav{position:sticky;top:0;inset:auto;align-self:start;flex-direction:column;gap:
 .p{background:var(--row);color:var(--ink);border-radius:14px;padding:10px 14px;min-height:60px;font-weight:400;margin-top:6px}.p:hover{background:#221d2a}.p:active{transform:scale(.99)}
 .p.top{background:var(--cyt)}.p.top:hover{background:#174049}.p.me{background:var(--pkt)}.p.me:hover{background:#521c3c}
 .p .rk{font-weight:600;text-align:left}.p .rk::first-letter{font-weight:300}.p .nm{display:flex;align-items:center;gap:9px;font-weight:600}.p .nm span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.p em{font-style:normal;color:var(--pk);font-weight:600;font-size:14px}.p strong{font-weight:600;font-size:17px}
-.av{width:34px;height:34px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-size:13px;font-weight:600;color:#fff;flex:none}.av.big{width:60px;height:60px;font-size:19px;box-shadow:0 0 0 3px var(--panel),0 0 0 5px var(--k)}
+.av{position:relative;overflow:hidden;width:34px;height:34px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-size:13px;font-weight:600;color:#fff;flex:none}.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.av.big{width:60px;height:60px;font-size:19px;box-shadow:0 0 0 3px var(--panel),0 0 0 5px var(--k)}
 .tri{display:inline-block;margin-left:6px;border:4.5px solid transparent;border-top:0;border-bottom:6px solid currentColor;vertical-align:2px}.dn .tri{transform:rotate(180deg)}
 .lead{display:flex;align-items:center;gap:18px;margin-top:18px}.lead b{font-size:19px;font-weight:600;display:block;overflow-wrap:anywhere}.lead .num{font-size:24px;font-weight:600;text-align:right;line-height:1.2;color:var(--k)}.lead .num small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
 @media(min-width:640px){.g{grid-template-columns:44px minmax(0,1fr) 68px 68px 68px 62px}.wide{display:block}}
-@media(max-width:359px){.g{grid-template-columns:30px minmax(0,1fr) 56px 54px}.av{display:none}}
+@media(max-width:359px){.g{grid-template-columns:30px minmax(0,1fr) 56px 54px}.p .av{display:none}}
 </style>
 <div class="view" id="v-race" hidden>
   <section><h2>The race</h2><p class="soft">Ranked by anime finished. Tap a player to see their card.</p>
@@ -161,6 +164,15 @@ dialog{border:1px solid var(--line);border-radius:22px;background:var(--panel);c
 @media(min-width:1000px){#toast{bottom:24px}}
 </style>
 <div id="toast" class="row" role="status" hidden><span class="grow" id="toastText"></span><button class="text" id="undo" type="button">Undo</button></div>
+<style>
+#prof .c{display:grid;justify-items:center;gap:14px;margin:18px 0 6px}#profNow .av{width:200px;height:200px;font-size:60px}
+#crop{width:240px;height:240px;border-radius:50%;touch-action:none;cursor:grab;background:var(--row);box-shadow:0 0 0 3px var(--panel),0 0 0 5px var(--cy)}#crop:active{cursor:grabbing}
+#zoom{min-height:44px;padding:0;border:0;background:none;accent-color:var(--cy)}#prof .b{display:grid;gap:8px;margin-top:12px}#prof .b .text{justify-self:center}
+</style>
+<dialog id="prof" aria-label="Your profile picture"><div class="row"><h2 class="grow">Profile picture</h2><button class="line" id="prClose" type="button">Close</button></div>
+<div class="c"><div id="profNow"></div><canvas id="crop" width="480" height="480" tabindex="0" aria-label="Your photo. Drag, or use the arrow keys, to move it." hidden></canvas><label id="zoomWrap" class="soft" style="width:240px" hidden>Zoom<input id="zoom" type="range" min="1" max="4" step="0.01" value="1"></label><p class="soft" id="prHint" style="text-align:center" role="status"></p></div>
+<input id="prFile" type="file" accept="image/*" hidden aria-label="Choose a photo">
+<div class="b"><button id="prSave" type="button" hidden>Save picture</button><button id="prPick" type="button">Choose a photo</button><button id="prDrop" class="text" type="button">Remove picture</button></div></dialog>
 <dialog id="share" aria-label="Share image"><div class="row"><h2 class="grow">Share your card</h2><button class="line" id="shClose" type="button">Close</button></div><img id="shareImg" alt="Your progress card"><p class="soft" id="shHint"></p><button id="shSave" type="button" style="width:100%;margin-top:12px">Share</button></dialog>
 
 <script src="config.js"></script>
@@ -198,6 +210,7 @@ const MSG={BAD_CODE:"That invite code isn't right. Check it with whoever invited
 const say=e=>MSG[e.code]||"Couldn't reach the shared card. Check your connection and try again.";
 
 function supa(){
+  let pics={};try{pics=JSON.parse(mem('pics'))||{}}catch{} // pictures are fetched once, then only when they change
   const call=async(fn,body)=>{
     const r=await fetch(cfg.url.replace(/\/+$/,'')+'/rest/v1/rpc/hundred_'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:cfg.key},body:JSON.stringify(body)});
     const t=await r.text();let j=null;try{j=JSON.parse(t)}catch{}
@@ -207,7 +220,12 @@ function supa(){
   return{kind:'shared',needCode:true,
     async start(cb){
       if(!tok())return false;
-      const pull=async()=>{const n=writes;const b=await call('board',{p_token:tok()});if(n===writes&&!busy)cb(b)};
+      const pull=async()=>{
+        const n=writes,b=await call('board',{p_token:tok()}),fill=()=>b.players.forEach(p=>p.pic=p.v&&pics[p.id]?.v===p.v?pics[p.id].src:'');
+        const show=()=>{fill();if(n===writes&&!busy)cb(b)};show();
+        const need=b.players.filter(p=>p.v&&!p.pic).map(p=>p.id);
+        if(need.length){for(const a of await call('avatars',{p_token:tok(),p_ids:need}))pics[a.id]={v:a.v,src:a.image};mem('pics',JSON.stringify(pics));show()}
+      };
       this.pull=pull;
       try{await pull()}catch(e){if(e.code==='BAD_TOKEN'){mem('token',null);return false}throw e}
       if(!this.t){this.t=setInterval(()=>document.hidden||pull().catch(()=>{}),45e3);document.addEventListener('visibilitychange',()=>document.hidden||pull().catch(()=>{}))}
@@ -216,6 +234,7 @@ function supa(){
     async join(name,code){const r=await call('join',{p_code:code,p_name:name});mem('token',r.token)},
     put:e=>call('save',{p_token:tok(),p_entry:e}),
     del:k=>call('remove',{p_token:tok(),p_key:k}),
+    setPic:src=>call('set_avatar',{p_token:tok(),p_image:src}),
     link:()=>location.href.split('#')[0]+'#me-'+tok()};
 }
 function local(){
@@ -223,6 +242,7 @@ function local(){
   const save=()=>mem('local',JSON.stringify(b));
   return{kind:'phone',async start(f){cb=f;if(!b)return false;f(structuredClone(b));return true},
     async join(name){b={me:'me',players:[{id:'me',name}],entries:[]};save()},
+    async setPic(pic){b.players[0].pic=pic;save()},
     async put(e){b.entries=b.entries.filter(x=>x.key!==e.key).concat({...e,player:'me'});save()},
     async del(k){b.entries=b.entries.filter(x=>x.key!==k);save()}};
 }
@@ -231,7 +251,7 @@ function sample(){
   const mine=mk('me',34,0),used=new Set(mine.map(e=>e.key)),rest=PICKS.map(pick).filter(p=>!used.has(p.key)&&p.eps>5).slice(0,2);
   const b={me:'me',players:[{id:'me',name:'You'},{id:'a',name:'Player two'},{id:'b',name:'Player three'},{id:'c',name:'Player four'}],
     entries:[...mine,...rest.map((p,i)=>({...p,player:'me',done:p.eps-1-i*4,finished:null})),...mk('a',39,3),...mk('b',28,5),...mk('c',12,9)]};
-  return{kind:'demo',async start(f){f(b);return true},async put(){},async del(){}};
+  return{kind:'demo',async start(f){f(b);return true},async setPic(){},async put(){},async del(){}};
 }
 
 /* ---------- AniList search ---------- */
@@ -295,7 +315,9 @@ const pic=(e,x='')=>`<span class="th" style="--c:${ink(e.title)}">${esc([...e.ti
 const len=e=>e.eps===1?(e.mins?`about ${e.mins} min`:'1 episode'):e.eps?`${e.eps} episodes`:'Episodes not known yet';
 const total=m=>m<60?m+' min':(m/60).toFixed(1).replace('.0','')+' h';
 const initials=n=>{const w=n.trim().split(/\s+/);return(w.length>1?[...w[0]][0]+[...w.at(-1)][0]:[...n].slice(0,2).join('')).toUpperCase()};
-const face=(p,big='')=>`<span class="av${big&&' big'}" style="--c:${ink(p.id+p.name)}" aria-hidden="true">${esc(initials(p.name))}</span>`;
+const okPic=u=>/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(u||'');
+const me=()=>board.players.find(p=>p.id===board.me);
+const face=(p,big='')=>`<span class="av${big&&' big'}" style="--c:${ink(p.id+p.name)}" aria-hidden="true">${esc(initials(p.name))}${okPic(p.pic)?`<img src="${esc(p.pic)}" alt="">`:''}</span>`;
 const nameOf=id=>board.players.find(p=>p.id===id)?.name||'Someone';
 const TABS=['card','race','finished'];
 let tab=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'card',period='year';
@@ -316,8 +338,9 @@ function draw(){
   document.querySelector('nav .inv').hidden=store.kind!=='shared';
   const R=ranked(),mineR=R.find(r=>r.id===board.me),mp=pace(mineR?.year||0);
   $('pills').innerHTML=mineR?`<span class="pill"><b>${mineR.year}</b> finished</span>${mp.phase==='on'?`<span class="pill ${mp.diff<0?'dn':'up'}"><b>${mp.diff?Math.abs(mp.diff):'On'}</b> ${mp.diff<0?'behind':mp.diff>0?'ahead':'pace'}</span>`:''}${R.length>1&&mineR.year?`<span class="pill"><b>#${mineR.rank}</b> of ${R.length}</span>`:''}`:'';
+  const my=board.players.find(p=>p.id===board.me);$('meBtn').hidden=!my;if(my)$('meBtn').innerHTML=face(my)+(okPic(my.pic)?'':'<u><svg class="i"><use href="#i-plus"/></svg></u>');
   if(tab==='card'){
-    $('viewing').hidden=me;$('viewName').textContent=name;$('shareBtn').hidden=!me;$('side').hidden=!me;$('theirs').hidden=me;
+    $('viewFace').innerHTML=me?'':face(board.players.find(p=>p.id===who)||{id:who,name});$('viewing').hidden=me;$('viewName').textContent=name;$('shareBtn').hidden=!me;$('side').hidden=!me;$('theirs').hidden=me;
     $('count').innerHTML=f.length+'<small>of 100</small>';
     const d=Math.abs(P.diff),wk=on?(GOAL-f.length)/(P.left/7):0;
     $('pace').innerHTML=P.phase==='before'?`<b>${P.days===1?'Starts tomorrow':'Starts in '+P.days+' days'}</b>${me?'Line up your first anime':'Warming up'}`
@@ -410,6 +433,8 @@ async function shareCard(){
   x.font=big(250);x.fillText(f.length,72,460);const w=x.measureText(String(f.length)).width;x.font=big(64);x.fillText('of 100',72+w+28,460);
   const line=P.phase==='before'?'Starts 1 January':f.length>=GOAL?'All 100 done':P.phase==='after'?'Final score':P.diff===0?'On pace':Math.abs(P.diff)+(P.diff>0?' ahead of pace':' behind pace');
   x.fillStyle=P.diff<0?'#ff6fa8':'#45dcf2';x.font=txt(52);x.fillText(line,80,550);
+  const mp=me()?.pic;
+  if(okPic(mp)){const im=new Image();im.src=mp;try{await im.decode();x.save();x.beginPath();x.arc(904,250,96,0,7);x.clip();x.drawImage(im,808,154,192,192);x.restore();x.strokeStyle='#45dcf2';x.lineWidth=6;x.beginPath();x.arc(904,250,105,0,7);x.stroke()}catch{}}
   const X=80,Y=620,S=92,H=100;x.fillStyle='#1d1923';x.beginPath();x.roundRect(X-24,Y-24,968,1048,48);x.fill();
   x.textAlign='center';x.textBaseline='middle';
   for(let i=0;i<GOAL;i++){const cx=X+S*(i%10)+S/2,cy=Y+H*Math.floor(i/10)+H/2,e=f[i];
@@ -432,12 +457,51 @@ $('shSave').onclick=async()=>{
 };
 $('shClose').onclick=()=>$('share').close();
 
+/* ---------- profile picture ---------- */
+let cr=null;const BOX=240;
+function profile(){ // shows the saved picture, or the photo being positioned
+  const p=me(),has=okPic(p?.pic);
+  $('profNow').hidden=!!cr;$('profNow').innerHTML=p?face(p):'';$('crop').hidden=$('zoomWrap').hidden=$('prSave').hidden=!cr;
+  $('prPick').textContent=cr||has?'Choose another photo':'Choose a photo';$('prPick').className=cr?'line':'';$('prDrop').hidden=!!cr||!has;
+  $('prHint').textContent=cr?'Drag to position it.':store.kind==='shared'?'Everyone in your group can see it.':'';
+  if(cr)cropTo($('crop'));
+}
+function cropTo(c){
+  const g=c.getContext('2d'),k=c.width/BOX,S=BOX/Math.min(cr.w,cr.h)*cr.z,mx=(cr.w*S-BOX)/2,my=(cr.h*S-BOX)/2;
+  cr.x=Math.max(-mx,Math.min(mx,cr.x));cr.y=Math.max(-my,Math.min(my,cr.y));
+  g.fillStyle='#1d1923';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.drawImage(cr.im,(cr.x-mx)*k,(cr.y-my)*k,cr.w*S*k,cr.h*S*k);
+}
+$('meBtn').onclick=()=>{cr=null;profile();$('prof').showModal()};
+$('prClose').onclick=()=>$('prof').close();
+$('prPick').onclick=()=>$('prFile').click();
+$('prFile').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  const url=URL.createObjectURL(f),im=new Image();im.src=url;
+  try{await im.decode();if(!im.naturalWidth)throw 0;const q=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight)),v=document.createElement('canvas');v.width=Math.max(1,im.naturalWidth*q);v.height=Math.max(1,im.naturalHeight*q);v.getContext('2d').drawImage(im,0,0,v.width,v.height);cr={im:v,w:v.width,h:v.height,z:1,x:0,y:0};$('zoom').value=1;profile()}
+  catch{profile();$('prHint').textContent="That file couldn't be opened as a photo. Try a JPG or PNG."}
+  finally{URL.revokeObjectURL(url)}
+};
+$('zoom').oninput=e=>{const z=+e.target.value;cr.x*=z/cr.z;cr.y*=z/cr.z;cr.z=z;cropTo($('crop'))};
+{let last=null;const c=$('crop');
+c.onpointerdown=e=>{last=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{if(!last||!cr)return;cr.x+=e.clientX-last[0];cr.y+=e.clientY-last[1];last=[e.clientX,e.clientY];cropTo(c)};
+c.onpointerup=c.onpointercancel=()=>last=null;
+c.onkeydown=e=>{const d={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[e.key];if(d&&cr){e.preventDefault();cr.x+=d[0];cr.y+=d[1];cropTo(c)}}}
+async function savePic(src,done){
+  const s=store,b=[$('prSave'),$('prDrop'),$('prPick')];b.forEach(x=>x.disabled=true);busy++;writes++;
+  try{await s.setPic(src);if(store===s)board={...board,players:board.players.map(p=>p.id===board.me?{...p,pic:src}:p)};cr=null;$('prof').close();draw();toast(done)}
+  catch(e){$('prHint').textContent="Couldn't save your picture. Check your connection and try again."}
+  finally{busy--;writes++;b.forEach(x=>x.disabled=false);if(s.pull)s.pull().catch(()=>{})}
+}
+$('prSave').onclick=()=>{const c=document.createElement('canvas');c.width=c.height=192;cropTo(c);savePic(c.toDataURL('image/jpeg',.82),'Picture saved')};
+$('prDrop').onclick=()=>savePic('','Picture removed');
+
 /* ---------- start ---------- */
 let real;
 function note(text,btn,fn){$('note').hidden=!text;$('noteText').textContent=text||'';$('noteBtn').textContent=btn||'';$('noteBtn').onclick=fn}
 const FOOT={shared:'Anime details and covers come from <a href="https://anilist.co">AniList</a>.',phone:'Saved in this browser only. Anime details come from <a href="https://anilist.co">AniList</a>.',demo:'Example players and dates.'};
 async function start(s){
-  store=s;view='';queue.clear();$('foot').innerHTML=FOOT[s.kind];$('load').hidden=false;$('load').textContent='Loading your card';$('gate').hidden=$('play').hidden=$('pills').hidden=true;tab=TABS.includes(location.hash.slice(1))?tab:'card';
+  store=s;view='';queue.clear();$('foot').innerHTML=FOOT[s.kind];$('load').hidden=false;$('load').textContent='Loading your card';$('gate').hidden=$('play').hidden=$('pills').hidden=$('meBtn').hidden=true;tab=TABS.includes(location.hash.slice(1))?tab:'card';
   let ok;
   try{ok=await s.start(b=>{if(store!==s)return;board=b;if(!$('play').hidden)draw()})}
   catch(e){$('load').textContent=say(e);const b=document.createElement('button');b.textContent='Try again';b.style.display='block';b.style.marginTop='12px';b.onclick=()=>start(s);$('load').append(b);return}
