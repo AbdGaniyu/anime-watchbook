@@ -5,127 +5,169 @@
 <title>100 anime in 2027</title>
 <meta name="description" content="Finish 100 anime in 2027. Log episodes, fill a 100-square stamp card, keep pace and race your friends.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffc2d4">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<meta name="theme-color" content="#0c0a10">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Lexend:wght@300;400;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffc2d4,#2b1033);--ink:light-dark(#23104a,#ffe9f1);--card:light-dark(#fff,#3d1a48);--line:light-dark(#23104a30,#ffe9f138);--red:light-dark(#d3123a,#ff5c7f);--sky:light-dark(#1769c2,#7cc4ff);--soft:light-dark(#5b4a7c,#d5b6cf);--btn:light-dark(#23104a,#ffe9f1);--btnink:light-dark(#fff,#2b1033)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#0c0a10;--shell:#141118;--panel:#1d1923;--row:#141119;--line:#332c3d;--ink:#f7f3fb;--soft:#ada4ba;--cy:#45dcf2;--cyt:#12343c;--pk:#ff6fa8;--pkt:#421630;--dela:"Dela Gothic One","Lexend",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 "Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip}
-h1,h2,.big{font-family:"Dela Gothic One","Zen Maru Gothic",system-ui,sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
-h2{font-size:22px}p{margin:0}[hidden]{display:none!important}
-main,header,footer{max-width:1120px;margin:auto;padding-inline:16px}
+body{color-scheme:dark;margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:20px;font-weight:600;line-height:1.25}h3{font-size:17px;font-weight:600;line-height:1.3}[hidden]{display:none!important}
 button,input{font:inherit;color:inherit}
-button{min-height:44px;padding:8px 16px;border:0;border-radius:10px;background:var(--btn);color:var(--btnink);font-weight:700;cursor:pointer}
-button.ghost{background:none;color:inherit;box-shadow:inset 0 0 0 2px var(--line)}
-button.text{background:none;color:inherit;padding-inline:6px;text-decoration:underline;text-underline-offset:3px}
-button:disabled{opacity:.45;cursor:default}
-input{width:100%;min-height:48px;padding:8px 14px;border:2px solid var(--ink);border-radius:10px;background:var(--card);font-size:16px}
-input::placeholder{color:var(--soft);opacity:1}
-:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-.soft{color:var(--soft)}.row{display:flex;gap:10px;align-items:center}.grow{flex:1}
+button{min-height:44px;padding:8px 18px;border:0;border-radius:99px;background:var(--cy);color:#06222a;font-weight:600;cursor:pointer;transition:transform .12s,background .12s}
+button:active{transform:scale(.96)}button:disabled{opacity:.4;cursor:default;transform:none}
+button.line{background:none;color:inherit;font-weight:400;box-shadow:inset 0 0 0 1.5px #6d6379}button.line:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+button.text{background:none;color:var(--soft);font-weight:400;padding-inline:0;text-decoration:underline;text-underline-offset:4px}button.text:hover{color:var(--ink)}
+input{width:100%;min-height:48px;padding:8px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--row);font-size:16px}
+input::placeholder{color:var(--soft);opacity:1}:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.soft{color:var(--soft)}.row{display:flex;gap:12px;align-items:center}.grow{flex:1}.pan{background:var(--panel);border-radius:20px;padding:20px}.err{color:var(--pk)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><circle cx="17.25" cy="17.25" r="3.75"/></symbol>
+<symbol id="i-race" viewBox="0 0 24 24"><path d="M4 21v-7h5v7M9.500 21V5h5v16M15 21v-10h5v10M3 21h18"/></symbol>
+<symbol id="i-done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.300 2.800 2.800L16 9.500"/></symbol>
+<symbol id="i-add" viewBox="0 0 24 24"><circle cx="9.500" cy="8" r="4"/><path d="M2.500 20c.5-4 3.300-6 7-6s6.500 2 7 6M19 7v6M16 10h6"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></symbol>
+</defs></svg>
 
 <style>
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
-h1{font-size:20px}#who{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#note{background:var(--ink);color:var(--bg);font-weight:700}#note .row{max-width:1120px;margin:auto;padding:8px 16px}
-#note button{background:var(--bg);color:var(--ink);flex:none}
+#note{background:var(--cyt)}#note .row{padding:8px 16px;max-width:1360px;margin:auto}#note button{flex:none;min-height:40px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px;max-width:1360px;margin:auto}
+h1{font:400 18px/1.1 var(--dela)}h1 span{color:var(--pk)}
+.logo{width:38px;height:38px;border-radius:50%;background:#d92455;box-shadow:inset 0 0 0 2px #d92455,inset 0 0 0 3.5px #fff;display:grid;place-items:center;font:400 11px/1 var(--dela);transform:rotate(-9deg);flex:none}
+#pills{display:flex;flex-wrap:wrap;gap:8px}.pill{display:inline-flex;align-items:center;gap:7px;background:var(--panel);border-radius:99px;padding:6px 13px;color:var(--soft);font-size:14px}.pill b{color:var(--ink);font-weight:600}.pill.up b,.up{color:var(--cy)}.pill.dn b,.dn{color:var(--pk)}
 </style>
 <div id="note" hidden><div class="row"><span class="grow" id="noteText"></span><button id="noteBtn" type="button"></button></div></div>
-<header><h1>100 anime in 2027</h1><span id="who"></span></header>
+<header><div class="row"><span class="logo" aria-hidden="true">100</span><h1>100 anime in 2027</h1></div><div id="pills" hidden></div></header>
 
 <style>
-#gate{max-width:480px;padding:12px 0 32px;display:grid;gap:14px}
-#gate h2{font-size:32px}#gate label{font-weight:700;display:grid;gap:4px}
-.err{color:var(--red);font-weight:700}
+#gate{max-width:480px;margin:12px auto 48px;display:grid;gap:16px}#gate h2{font:400 30px/1.1 var(--dela)}#gate label{display:grid;gap:6px}.wrap{padding-inline:16px}
 </style>
-<main id="app">
-<form id="gate" hidden>
+<div class="wrap">
+<form id="gate" class="pan" hidden>
   <h2>Pick a name and get your card</h2>
-  <p>Finish 100 anime between 1 January and 31 December 2027. A finished season or a film counts as one. Rewatches don't.</p>
+  <p class="soft">Finish 100 anime between 1 January and 31 December 2027. A finished season or a film counts as one. Rewatches don't.</p>
   <label>Your name<input id="gname" maxlength="24" autocomplete="nickname" required></label>
   <label id="gcodeWrap">Invite code<input id="gcode" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
   <p class="err" id="gerr" role="alert"></p>
-  <div class="row"><button id="gbtn">Get my card</button><button class="ghost" id="gdemo" type="button">See an example</button></div>
+  <div class="row"><button id="gbtn">Get my card</button><button class="line" id="gdemo" type="button">See an example</button></div>
 </form>
 <p id="load" style="padding:24px 0">Loading your card</p>
+</div>
 
 <style>
-#play{display:grid;gap:28px;padding-bottom:40px}
-#score{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:10px}
-#count{font-size:clamp(56px,17vw,84px);line-height:.9}#count small{font-size:.32em;color:var(--soft)}
-#pace{text-align:right}#pace b{display:block;font:400 21px/1.15 "Dela Gothic One",system-ui,sans-serif}#pace.behind b{color:var(--red)}
-#stamps{background:var(--card);border-radius:6px;padding:8px;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;box-shadow:0 0 0 2px var(--ink),6px 6px 0 var(--ink)}
-.s{aspect-ratio:1/1.08;display:grid;place-items:center;position:relative;font-size:13px;color:var(--soft);border:1px dashed var(--line);border-radius:3px;min-height:0;padding:0;background:none;font-weight:500}
-.s.on{border:0}.s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:3px}
-.s.on i{width:92%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:400 13px/1 "Dela Gothic One",system-ui,sans-serif;background:var(--c);color:#fff;box-shadow:inset 0 0 0 2px var(--c),inset 0 0 0 3px #fff;transform:rotate(var(--r))}
-.s.today{outline:3px solid var(--sky);outline-offset:-1px;z-index:1;border-radius:4px;color:var(--ink);font-weight:700}
-.s.new i,.s.new img{animation:stamp .35s cubic-bezier(.2,.9,.3,1)}
-@keyframes stamp{from{transform:scale(2.2) rotate(-14deg);opacity:0}}
-#under{margin-top:16px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between}
-#under .key::before{content:"";display:inline-block;width:12px;height:12px;border:3px solid var(--sky);border-radius:3px;margin-right:6px;vertical-align:-1px}
+#play{max-width:1360px;margin:auto}
+nav{position:fixed;inset:auto 0 0;z-index:5;display:flex;background:var(--shell);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;padding:6px;border-radius:14px;background:none;color:var(--soft);font-weight:400;font-size:13px}
+nav button[aria-current]{background:var(--panel);color:var(--ink);font-weight:600}nav button[aria-current] svg{color:var(--cy)}nav .inv{display:none}
+#stage{padding:4px 16px 110px}.view{display:grid;gap:16px;align-items:start}.col{display:grid;gap:16px;align-content:start}
+@media(min-width:1000px){#play{display:grid;grid-template-columns:212px minmax(0,1fr)}
+nav{position:sticky;top:0;inset:auto;align-self:start;flex-direction:column;gap:8px;border:0;background:none;padding:24px 16px}nav button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;min-height:46px;padding:8px 16px;border-radius:99px;font-size:15px}nav button:hover{color:var(--ink)}nav .inv{display:flex;margin-top:12px}
+#stage{background:var(--shell);border-radius:24px 0 0 0;padding:28px;min-height:calc(100vh - 72px)}.view{grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:20px}.col{gap:20px}}
+@media(min-width:1000px) and (max-width:1180px){.view{grid-template-columns:minmax(0,1.1fr) minmax(280px,1fr)}}
+@media(min-width:1361px){#stage{border-radius:24px 24px 0 0}}
 </style>
 <div id="play" hidden>
-<section id="cardSec" aria-label="Stamp card">
-  <div id="score"><div id="count" class="big"></div><p id="pace"></p></div>
-  <div id="stamps"></div>
-  <div id="under"><span class="key soft" id="todayKey"></span><button class="text" id="back" type="button" hidden>Back to my card</button><button class="text" id="shareBtn" type="button">Make a share image</button></div>
-</section>
+<nav aria-label="Main">
+  <button type="button" data-t="card"><svg class="i"><use href="#i-card"/></svg>My card</button>
+  <button type="button" data-t="race"><svg class="i"><use href="#i-race"/></svg>The race</button>
+  <button type="button" data-t="finished"><svg class="i"><use href="#i-done"/></svg>Finished</button>
+  <button type="button" class="line inv" data-a="invite"><svg class="i"><use href="#i-add"/></svg>Invite a friend</button>
+</nav>
+<div id="stage">
 
 <style>
-#side{display:grid;gap:28px;align-content:start}section{display:block}
-.list{display:grid;margin-top:8px}.it{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-top:2px solid var(--line)}
-.it:first-child{border-top:0}.th{width:44px;height:60px;border-radius:4px;background:var(--c);color:#fff;display:grid;place-items:center;font:400 20px/1 "Dela Gothic One",system-ui,sans-serif;overflow:hidden;position:relative}
-.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.it b{display:block;line-height:1.25;overflow-wrap:anywhere}.it .soft{font-size:14px}
-.act{display:flex;gap:6px}.act button{padding-inline:12px}
-.bar{height:8px;border-radius:4px;background:var(--line);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
-.more{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:0 14px}.more button{font-size:14px;padding-inline:0}
-#found{background:var(--card);border-radius:10px;padding:0 12px}#found:empty{display:none}
-.manual{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:8px;padding:12px 0}.manual p,.manual button{grid-column:1/-1}
+#score{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
+#count{white-space:nowrap;font:400 clamp(52px,15vw,76px)/.9 var(--dela)}#count small{font:400 16px/1 Lexend,system-ui,sans-serif;color:var(--soft);margin-left:8px}
+#pace{text-align:right;color:var(--soft);font-size:14px}#pace b{display:block;font-size:19px;font-weight:600;line-height:1.3;color:var(--ink)}#pace b.up{color:var(--cy)}#pace b.dn{color:var(--pk)}
+#stamps{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;background:var(--row);border-radius:16px;padding:8px}
+.s{aspect-ratio:1/1.08;display:grid;place-items:center;position:relative;border-radius:8px;font-size:13px;color:#968ca4;background:#1d192399}
+.s.on{background:none}.s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:7px}
+.s.on i{width:94%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:400 13px/1 var(--dela);background:var(--c);color:#fff;box-shadow:inset 0 0 0 2px var(--c),inset 0 0 0 3px #ffffffd9;transform:rotate(var(--r))}
+.s.today{box-shadow:0 0 0 2px var(--cy);color:var(--cy);background:var(--cyt);z-index:1;font-weight:600}
+.s.new i,.s.new img{animation:stamp .35s cubic-bezier(.2,.9,.3,1)}@keyframes stamp{from{transform:scale(2.2) rotate(-14deg);opacity:0}}
+#under{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+#todayKey{font-size:14px}#todayKey::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--cyt);box-shadow:0 0 0 2px var(--cy);margin:0 10px -1px 3px}
+.list{display:grid;gap:6px;margin-top:14px}
+.it{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 12px 10px 10px;background:var(--row);border-radius:14px}
+.th{width:44px;height:58px;border-radius:9px;background:var(--c);color:#fff;display:grid;place-items:center;font:400 19px/1 var(--dela);overflow:hidden;position:relative}.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.it b{display:block;font-weight:600;line-height:1.3;overflow-wrap:anywhere}.it .soft{font-size:14px}.it button{padding-inline:16px}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;background:var(--cy);border-radius:3px;transition:width .25s}
+.more{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 18px;padding-left:2px}.more button{font-size:14px;padding-inline:0;min-height:40px}
+#found:empty{display:none}.manual{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:8px;padding:10px 0 0}.manual p,.manual button{grid-column:1/-1}.manual p{font-size:14px}
 </style>
-<div id="side">
-<section id="addSec"><h2>Add an anime</h2>
-  <input id="q" type="search" placeholder="Search a title" aria-label="Search a title" autocomplete="off" style="margin-top:10px">
-  <div id="found" class="list" aria-live="polite"></div>
-</section>
-<section id="watchSec"><h2>Watching now</h2><div id="watching" class="list"></div></section>
-<section id="pickSec"><div class="row"><h2 class="grow">Quick finishes</h2><button class="text" id="shuffle" type="button">Show others</button></div><p class="soft" id="pickWhy"></p><div id="picks" class="list"></div></section>
+<div class="view" id="v-card">
+  <section id="cardSec" class="pan" aria-label="Stamp card">
+    <div class="row" id="viewing" hidden style="margin-bottom:16px"><h2 class="grow" id="viewName"></h2><button class="line" id="back" type="button">Back to the race</button></div>
+    <div id="score"><div id="count"></div><p id="pace"></p></div>
+    <div id="stamps"></div>
+    <div id="under"><span class="soft" id="todayKey"></span><button class="line" id="shareBtn" type="button">Make a share image</button></div>
+  </section>
+  <div id="side" class="col">
+    <section class="pan"><h3>Add an anime</h3><input id="q" type="search" placeholder="Search a title" aria-label="Search a title" autocomplete="off" style="margin-top:12px"><div id="found" class="list" aria-live="polite"></div></section>
+    <section class="pan"><h3>Watching now</h3><div id="watching" class="list"></div></section>
+    <section id="pickSec" class="pan"><div class="row"><h3 class="grow">Quick finishes</h3><button class="text" id="shuffle" type="button">Show others</button></div><p class="soft" id="pickWhy"></p><div id="picks" class="list"></div></section>
+  </div>
+  <section id="theirs" class="pan" hidden><h3>Finished</h3><div id="theirList" class="list"></div></section>
 </div>
 
 <style>
-.p{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;text-align:left;background:none;color:inherit;padding:12px 0;border-radius:0;border-top:2px solid var(--line)}
-.p:first-child{border-top:0}.p .n{font:400 20px/1.2 "Dela Gothic One",system-ui,sans-serif}
-.track{grid-column:1/-1;height:18px;background:var(--card);border-radius:4px;position:relative;margin-top:4px}.track i{position:absolute;inset:0 auto 0 0;background:var(--red);border-radius:4px}
-.p.me .track i{background:var(--ink)}.track u{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--sky)}
+.seg{display:flex;background:var(--panel);border-radius:99px;margin:16px 0;width:fit-content;max-width:100%}.seg button{background:none;color:var(--soft);font-weight:400;padding-inline:clamp(12px,3.6vw,18px);font-size:14px;white-space:nowrap}.seg button[aria-pressed=true]{background:var(--cy);color:#06222a;font-weight:600}
+.g{display:grid;grid-template-columns:32px minmax(0,1fr) 58px 56px;gap:6px;align-items:center;text-align:center;width:100%}
+.g>:nth-child(2){text-align:left}.wide{display:none}.th2{padding:0 14px 8px;font-size:13px;color:var(--soft)}
+.p{background:var(--row);color:var(--ink);border-radius:14px;padding:10px 14px;min-height:60px;font-weight:400;margin-top:6px}.p:hover{background:#221d2a}.p:active{transform:scale(.99)}
+.p.top{background:var(--cyt)}.p.top:hover{background:#174049}.p.me{background:var(--pkt)}.p.me:hover{background:#521c3c}
+.p .rk{font-weight:600;text-align:left}.p .rk::first-letter{font-weight:300}.p .nm{display:flex;align-items:center;gap:9px;font-weight:600}.p .nm span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.p em{font-style:normal;color:var(--pk);font-weight:600;font-size:14px}.p strong{font-weight:600;font-size:17px}
+.av{width:34px;height:34px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-size:13px;font-weight:600;color:#fff;flex:none}.av.big{width:60px;height:60px;font-size:19px;box-shadow:0 0 0 3px var(--panel),0 0 0 5px var(--k)}
+.tri{display:inline-block;margin-left:6px;border:4.5px solid transparent;border-top:0;border-bottom:6px solid currentColor;vertical-align:2px}.dn .tri{transform:rotate(180deg)}
+.lead{display:flex;align-items:center;gap:18px;margin-top:18px}.lead b{font-size:19px;font-weight:600;display:block;overflow-wrap:anywhere}.lead .num{font-size:24px;font-weight:600;text-align:right;line-height:1.2;color:var(--k)}.lead .num small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+@media(min-width:640px){.g{grid-template-columns:44px minmax(0,1fr) 68px 68px 68px 62px}.wide{display:block}}
+@media(max-width:359px){.g{grid-template-columns:30px minmax(0,1fr) 56px 54px}.av{display:none}}
 </style>
-<section id="raceSec"><h2>The race</h2><div id="race" class="list"></div><div class="row" id="inviteRow" style="flex-wrap:wrap;margin-top:8px"></div></section>
-<section id="doneSec"><h2 id="doneH">Finished</h2><div id="done" class="list"></div></section>
+<div class="view" id="v-race" hidden>
+  <section><h2>The race</h2><p class="soft">Ranked by anime finished. Tap a player to see their card.</p>
+    <div class="seg" role="group" aria-label="Period"><button type="button" data-p2="year">All year</button><button type="button" data-p2="month">This month</button><button type="button" data-p2="week">Last 7 days</button></div>
+    <div class="pan" style="padding:16px 10px 10px"><div class="g th2" aria-hidden="true"><span style="text-align:left">Rank</span><span>Player</span><span class="wide">Watching</span><span class="wide">Episodes</span><span>Finished</span><span>Pace</span></div><div id="race"></div></div>
+    <div class="row" id="inviteRow" style="flex-wrap:wrap;margin-top:16px"></div>
+  </section>
+  <div class="col">
+    <section class="pan" id="epCard"><h3>Most episodes</h3><div id="topEps"></div></section>
+    <section class="pan"><h3>Latest stamps</h3><div id="latest" class="list"></div></section>
+  </div>
 </div>
-</main>
 
 <style>
-footer{padding-block:20px 90px;font-size:14px;color:var(--soft)}footer a{color:inherit}
-#toast{position:fixed;left:16px;right:16px;bottom:16px;max-width:520px;margin:auto;background:var(--btn);color:var(--btnink);border-radius:12px;padding:8px 8px 8px 16px;font-weight:700;z-index:9}
-#toast button{background:none;color:inherit;text-decoration:underline;flex:none}
-dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);padding:16px;width:min(420px,calc(100vw - 32px));max-height:92vh}dialog::backdrop{background:#23104acc}
-#shareImg{width:100%;max-height:62vh;object-fit:contain;display:block;margin:12px 0;border-radius:8px}
-@media(min-width:900px){#play{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px 56px}}
+#v-finished{display:block}#wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:18px}
+.ps{background:var(--panel);border-radius:16px;padding:8px 8px 4px;display:flex;flex-direction:column}.ps .th{width:100%;height:auto;aspect-ratio:3/4;font-size:52px;border-radius:10px}
+.ps .no{position:absolute;left:8px;top:8px;background:#0c0a10d9;border-radius:99px;padding:5px 9px;font:600 13px/1 Lexend,system-ui,sans-serif;z-index:1}
+.ps b{font-weight:600;line-height:1.3;margin:10px 4px 0;overflow-wrap:anywhere}.ps .soft{font-size:14px;margin:2px 4px auto}.ps button{margin:0 4px;align-self:flex-start;font-size:14px}
 </style>
-<footer id="foot"></footer>
-<div id="toast" class="row" role="status" hidden><span class="grow" id="toastText"></span><button id="undo" type="button">Undo</button></div>
-<dialog id="share" aria-label="Share image"><div class="row"><h2 class="grow">Share your card</h2><button class="ghost" id="shClose" type="button">Close</button></div><img id="shareImg" alt="Your progress card"><p class="soft" id="shHint"></p><button id="shSave" type="button" style="width:100%;margin-top:10px">Share</button></dialog>
+<div class="view" id="v-finished" hidden><h2>Finished</h2><p class="soft" id="doneSum"></p><div id="wall"></div></div>
+
+<p id="foot" class="soft" style="margin-top:28px;font-size:14px"></p>
+</div>
+</div>
+
+<style>
+#foot a{color:inherit}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:520px;margin:auto;background:var(--ink);color:#1a1520;border-radius:16px;padding:6px 18px;min-height:56px;font-weight:600;z-index:9;box-shadow:0 10px 30px #000a}
+#toast button{color:inherit;font-weight:600;flex:none}
+dialog{border:1px solid var(--line);border-radius:22px;background:var(--panel);color:var(--ink);padding:18px;width:min(420px,calc(100vw - 32px));max-height:92vh}dialog::backdrop{background:#000b}
+#shareImg{width:100%;max-height:60vh;object-fit:contain;display:block;margin:14px 0;border-radius:12px}
+@media(min-width:1000px){#toast{bottom:24px}}
+</style>
+<div id="toast" class="row" role="status" hidden><span class="grow" id="toastText"></span><button class="text" id="undo" type="button">Undo</button></div>
+<dialog id="share" aria-label="Share image"><div class="row"><h2 class="grow">Share your card</h2><button class="line" id="shClose" type="button">Close</button></div><img id="shareImg" alt="Your progress card"><p class="soft" id="shHint"></p><button id="shSave" type="button" style="width:100%;margin-top:12px">Share</button></dialog>
 
 <script src="config.js"></script>
 <script>
 {
 const GOAL=100,YEAR=2027,$=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const INKS=['#d3123a','#1769c2','#7a2fb0','#b3470b','#0b7a75'];
+const INKS=['#d92455','#1a74c4','#8440cc','#bd4f12','#0b7f76'];
 const hash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
 const ink=s=>INKS[hash(s)%INKS.length];
 const mem=(k,v)=>{try{if(v===undefined)return localStorage.getItem('hundred.'+k);v===null?localStorage.removeItem('hundred.'+k):localStorage.setItem('hundred.'+k,v)}catch{return null}};
@@ -204,7 +246,7 @@ async function anilist(s){
 }
 
 /* ---------- state ---------- */
-let store,board={me:'',players:[],entries:[]},view='',busy=0,writes=0,fresh='',offset=0,all=false;
+let store,board={me:'',players:[],entries:[]},view='',busy=0,writes=0,fresh='',offset=0;
 const mine=()=>board.entries.filter(e=>e.player===board.me);
 const finished=p=>board.entries.filter(e=>e.player===p&&e.finished).sort((a,b)=>a.finished<b.finished?-1:a.finished>b.finished?1:0);
 const have=t=>mine().find(e=>e.key===t.key||same(e.title,t.title)&&(!e.key.startsWith('a')||!t.key.startsWith('a')||!/^a\d+$/.test(e.key)||!/^a\d+$/.test(t.key)));
@@ -246,52 +288,81 @@ function finish(e){
 function drop(e){set(e.key,null);toast('Removed '+e.title,()=>set(e.key,e))}
 
 /* ---------- drawing ---------- */
-const pic=e=>`<span class="th" style="--c:${ink(e.title)}">${esc([...e.title][0])}${/^https:\/\//.test(e.cover)?`<img src="${esc(e.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}</span>`;
+const safe=u=>/^https:\/\//.test(u||'');
+const img=e=>safe(e.cover)?`<img src="${esc(e.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'';
+const pic=(e,x='')=>`<span class="th" style="--c:${ink(e.title)}">${esc([...e.title][0])}${img(e)}${x}</span>`;
 const len=e=>e.eps===1?(e.mins?`about ${e.mins} min`:'1 episode'):e.eps?`${e.eps} episodes`:'Episodes not known yet';
 const total=m=>m<60?m+' min':(m/60).toFixed(1).replace('.0','')+' h';
+const initials=n=>{const w=n.trim().split(/\s+/);return(w.length>1?[...w[0]][0]+[...w.at(-1)][0]:[...n].slice(0,2).join('')).toUpperCase()};
+const face=(p,big='')=>`<span class="av${big&&' big'}" style="--c:${ink(p.id+p.name)}" aria-hidden="true">${esc(initials(p.name))}</span>`;
+const nameOf=id=>board.players.find(p=>p.id===id)?.name||'Someone';
+const TABS=['card','race','finished'];
+let tab=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'card',period='year';
+function go(t,who=''){tab=t;view=who;draw();scrollTo(0,0);if(!/^#(join|me)-/.test(location.hash))try{history.replaceState(null,'','#'+t)}catch{}}
+addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(TABS.includes(t)&&!$('play').hidden){tab=t;view='';draw()}});
+function since(p){const d=now();return p==='month'?iso(new Date(d.getFullYear(),d.getMonth(),1)):p==='week'?iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()-6)):''}
+function ranked(p='year'){
+  const from=since(p),rows=board.players.map(x=>{const all=board.entries.filter(e=>e.player===x.id),f=all.filter(e=>e.finished);
+    return{...x,year:f.length,n:f.filter(e=>e.finished>=from).length,w:all.length-f.length,eps:all.reduce((a,e)=>a+e.done,0)}}).sort((a,b)=>b.n-a.n||b.year-a.year);
+  rows.forEach(r=>r.rank=1+rows.filter(o=>o.n>r.n).length);return rows;
+}
+const diffTag=(d,on)=>!on?'<span class="soft">Not yet</span>':d===0?'<span>On it</span>':`<span class="${d>0?'up':'dn'}">${d>0?'+':'−'}${Math.abs(d)}<i class="tri"></i></span>`;
 
 function draw(){
-  const who=view||board.me,me=who===board.me,f=finished(who),P=pace(f.length),name=board.players.find(p=>p.id===who)?.name||'';
-  $('who').textContent=board.players.find(p=>p.id===board.me)?.name||'';
-  $('count').innerHTML=f.length+'<small> of 100</small>';
-  const d=Math.abs(P.diff);
-  $('pace').className=P.phase==='on'&&P.diff<0?'behind':'';
-  $('pace').innerHTML=P.phase==='before'?`<b>${P.days===1?'Starts tomorrow':'Starts in '+P.days+' days'}</b>Line up your first anime`
-    :f.length>=GOAL?`<b>All 100 done</b>${me?'You made it':'They made it'}`
-    :P.phase==='after'?`<b>2027 is over</b>${GOAL-f.length} short`
-    :`<b>${P.diff===0?'On pace':d+(P.diff>0?' ahead':' behind')}</b>${P.left} ${P.left===1?'day':'days'} left`;
-  $('stamps').innerHTML=Array.from({length:GOAL},(_,i)=>{const e=f[i],t=P.phase==='on'&&i+1===P.due?' today':'';
-    return e?`<div class="s on${t}${e.key===fresh?' new':''}" title="${esc(e.title)}">${/^https:\/\//.test(e.cover)?`<i style="--c:${ink(e.title)};--r:0deg">${i+1}</i><img src="${esc(e.cover)}" alt="${esc(e.title)}" loading="lazy" referrerpolicy="no-referrer">`:`<i style="--c:${ink(e.title)};--r:${hash(e.title)%24-12}deg">${i+1}</i>`}</div>`:`<div class="s${t}">${i+1}</div>`}).join('');
-  fresh='';
-  $('todayKey').hidden=P.phase!=='on'||!P.due;$('todayKey').textContent='Where you should be today';
-  if(!me)$('todayKey').textContent='Where '+name+' should be today';
-  $('back').hidden=me;$('shareBtn').hidden=!me;
-  for(const s of['side'])$(s).hidden=!me;
-
-  if(me){
-    const w=mine().filter(e=>!e.finished).sort((a,b)=>((a.eps||99)-a.done)*(a.mins||24)-((b.eps||99)-b.done)*(b.mins||24)),can=live();
-    $('watching').innerHTML=w.map(e=>`<div class="it" data-k="${esc(e.key)}">${pic(e)}<div><b>${esc(e.title)}</b><span class="soft">${e.eps===1?esc(len(e)):`${e.done} of ${e.eps||'?'} episodes`}</span>${e.eps>1?`<div class="bar"><i style="width:${100*e.done/e.eps}%"></i></div>`:''}</div><div class="act">${e.eps===1?`<button data-a="fin" ${can?'':'disabled'}>Finished</button>`:`<button data-a="up" ${can?'':'disabled'} aria-label="One more episode of ${esc(e.title)}">+1</button>`}</div><div class="more">${e.eps!==1&&can?`${e.done?'<button class="text" data-a="down">Take one off</button>':''}<button class="text" data-a="fin">Finished it</button>`:''}<button class="text" data-a="drop">Remove</button></div></div>`).join('')
-      ||'<p class="soft">Nothing yet. Search a title above, or start with a quick finish below.</p>';
-    if(w.length&&P.phase==='before')$('watching').insertAdjacentHTML('beforeend','<p class="soft">You can log episodes from 1 January.</p>');
-    const pool=PICKS.map(pick).filter(p=>!have(p)).sort((a,b)=>hash(a.title)-hash(b.title)),n=Math.min(4,pool.length);
-    const show=Array.from({length:n},(_,i)=>pool[(offset+i)%pool.length]).sort((a,b)=>a.eps*a.mins-b.eps*b.mins);
-    $('pickSec').hidden=!n||P.phase==='after';
-    $('pickWhy').textContent=P.phase==='on'&&P.diff<0?`You're ${d} behind. These are short.`:'Films and short series for busy weeks.';
-    $('picks').innerHTML=show.map(p=>`<div class="it" data-p="${esc(p.key)}">${pic(p)}<div><b>${esc(p.title)}</b><span class="soft">${p.eps===1?'Film':p.eps+' episodes'}, about ${total(p.eps*p.mins)}</span></div><div class="act"><button class="ghost" data-a="pick" aria-label="Add ${esc(p.title)}">Add</button></div></div>`).join('');
+  const who=view||board.me,me=who===board.me,f=finished(who),P=pace(f.length),name=nameOf(who),on=P.phase==='on',all100=f.length>=GOAL;
+  for(const t of TABS)$('v-'+t).hidden=t!==tab;
+  document.querySelectorAll('[data-t]').forEach(b=>b.dataset.t===(me?tab:'race')?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  document.querySelector('nav .inv').hidden=store.kind!=='shared';
+  const R=ranked(),mineR=R.find(r=>r.id===board.me),mp=pace(mineR?.year||0);
+  $('pills').innerHTML=mineR?`<span class="pill"><b>${mineR.year}</b> finished</span>${mp.phase==='on'?`<span class="pill ${mp.diff<0?'dn':'up'}"><b>${mp.diff?Math.abs(mp.diff):'On'}</b> ${mp.diff<0?'behind':mp.diff>0?'ahead':'pace'}</span>`:''}${R.length>1&&mineR.year?`<span class="pill"><b>#${mineR.rank}</b> of ${R.length}</span>`:''}`:'';
+  if(tab==='card'){
+    $('viewing').hidden=me;$('viewName').textContent=name;$('shareBtn').hidden=!me;$('side').hidden=!me;$('theirs').hidden=me;
+    $('count').innerHTML=f.length+'<small>of 100</small>';
+    const d=Math.abs(P.diff),wk=on?(GOAL-f.length)/(P.left/7):0;
+    $('pace').innerHTML=P.phase==='before'?`<b>${P.days===1?'Starts tomorrow':'Starts in '+P.days+' days'}</b>${me?'Line up your first anime':'Warming up'}`
+      :all100?`<b class="up">All 100 done</b>${on?P.left+' days to spare':'Challenge complete'}`
+      :P.phase==='after'?`<b>2027 is over</b>${GOAL-f.length} short`
+      :`<b class="${P.diff<0?'dn':'up'}">${P.diff===0?'On pace':d+(P.diff>0?' ahead':' behind')}</b>${P.left} ${P.left===1?'day':'days'} left${P.left>=7?'<br>'+wk.toFixed(1).replace('.0','')+' a week to finish':''}`;
+    $('stamps').innerHTML=Array.from({length:GOAL},(_,i)=>{const e=f[i],t=on&&i+1===P.due?' today':'';
+      return e?`<div class="s on${t}${e.key===fresh?' new':''}" title="${esc(e.title)}"><i style="--c:${ink(e.title)};--r:${safe(e.cover)?0:hash(e.title)%24-12}deg">${i+1}</i>${img(e)}</div>`:`<div class="s${t}">${i+1}</div>`}).join('');
+    fresh='';
+    $('todayKey').hidden=!on||!P.due||all100;$('todayKey').textContent=me?'Where you should be today':'Today\'s target';
+    if(me)drawMine(P,on);else $('theirList').innerHTML=f.slice().reverse().map(e=>`<div class="it">${pic(e)}<div><b>${esc(e.title)}</b><span class="soft">${nice(e.finished)}</span></div></div>`).join('')||'<p class="soft">No stamps yet.</p>';
   }
-  const rows=board.players.map(p=>({...p,n:finished(p.id).length})).sort((a,b)=>b.n-a.n);
-  $('race').innerHTML=rows.map(p=>`<button type="button" class="p${p.id===board.me?' me':''}" data-v="${esc(p.id)}"><span>${esc(p.name)}${p.id===board.me&&p.name!=='You'?' (you)':''}</span><span class="n">${p.n}</span><span class="track"><i style="width:${Math.min(100,p.n)}%"></i>${P.phase==='on'?`<u style="left:${P.due}%"></u>`:''}</span></button>`).join('');
-  $('inviteRow').innerHTML=store.kind==='shared'?'<button type="button" data-a="invite">Copy invite link</button><button type="button" class="text" data-a="mine">Open my card on another phone</button>':store.kind==='demo'?'<p class="soft">Tap a player to see their card.</p>':'<p class="soft">Friends show up here once the shared version is set up.</p>';
-  $('doneH').textContent=me?'Finished':'Finished by '+name;
-  $('done').innerHTML=f.slice().reverse().slice(0,all?GOAL*5:12).map(e=>`<div class="it" data-k="${esc(e.key)}">${pic(e)}<div><b>${esc(e.title)}</b><span class="soft">${esc([e.fmt,nice(e.finished)].filter(Boolean).join(', '))}</span></div><div class="act">${me?'<button class="text" data-a="undone">Unstamp</button>':''}</div></div>`).join('')||`<p class="soft">${P.phase==='before'?'Your first stamp goes here after 1 January.':'No stamps yet.'}</p>`;
-  if(!all&&f.length>12)$('done').insertAdjacentHTML('beforeend',`<button class="ghost" data-a="all" type="button">Show all ${f.length}</button>`);
+  if(tab==='race')drawRace(on);
+  if(tab==='finished'){
+    const eps=f.reduce((a,e)=>a+e.done,0);
+    $('doneSum').textContent=f.length?`${f.length} finished, ${eps.toLocaleString('en-GB')} episodes watched along the way.`:P.phase==='before'?'Your first stamp lands here after 1 January.':'No stamps yet. Finish something on your card and it lands here.';
+    $('wall').innerHTML=f.map((e,i)=>`<div class="ps" data-k="${esc(e.key)}">${pic(e,`<span class="no">${i+1}</span>`)}<b>${esc(e.title)}</b><span class="soft">${esc([e.fmt,nice(e.finished)].filter(Boolean).join(', '))}</span><button class="text" type="button" data-a="undone" aria-label="Unstamp ${esc(e.title)}">Unstamp</button></div>`).reverse().join('');
+  }
+}
+function drawMine(P,can){
+  const w=mine().filter(e=>!e.finished).sort((a,b)=>((a.eps||99)-a.done)*(a.mins||24)-((b.eps||99)-b.done)*(b.mins||24));
+  $('watching').innerHTML=w.map(e=>`<div class="it" data-k="${esc(e.key)}">${pic(e)}<div><b>${esc(e.title)}</b><span class="soft">${e.eps===1?esc(len(e)):`${e.done} of ${e.eps||'?'} episodes`}</span>${e.eps>1?`<div class="bar"><i style="width:${100*e.done/e.eps}%"></i></div>`:''}</div>${e.eps===1?`<button type="button" data-a="fin" ${can?'':'disabled'}>Finished</button>`:`<button type="button" data-a="up" ${can?'':'disabled'} aria-label="One more episode of ${esc(e.title)}">+1</button>`}<div class="more">${e.eps!==1&&can?`${e.done?'<button type="button" class="text" data-a="down">Take one off</button>':''}<button type="button" class="text" data-a="fin">Finished it</button>`:''}<button type="button" class="text" data-a="drop">Remove</button></div></div>`).join('')
+    ||'<p class="soft">Nothing yet. Search a title above, or start with a quick finish below.</p>';
+  if(w.length&&P.phase==='before')$('watching').insertAdjacentHTML('beforeend','<p class="soft">You can log episodes from 1 January.</p>');
+  const pool=PICKS.map(pick).filter(p=>!have(p)).sort((a,b)=>hash(a.title)-hash(b.title)),n=Math.min(4,pool.length);
+  const show=Array.from({length:n},(_,i)=>pool[(offset+i)%pool.length]).sort((a,b)=>a.eps*a.mins-b.eps*b.mins);
+  $('pickSec').hidden=!n||P.phase==='after';
+  $('pickWhy').textContent=P.phase==='on'&&P.diff<0?`You're ${-P.diff} behind. These are short.`:'Films and short series for busy weeks.';
+  $('picks').innerHTML=show.map(p=>`<div class="it" data-p="${esc(p.key)}">${pic(p)}<div><b>${esc(p.title)}</b><span class="soft">${p.eps===1?'Film':p.eps+' episodes'}, about ${total(p.eps*p.mins)}</span></div><button type="button" class="line" data-a="pick" aria-label="Add ${esc(p.title)}">Add</button></div>`).join('');
+}
+function drawRace(on){
+  const rows=ranked(period);
+  document.querySelectorAll('[data-p2]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p2===period));
+  $('race').innerHTML=rows.map(r=>`<button type="button" class="g p${r.id===board.me?' me':r.rank<=3&&r.n?' top':''}" data-v="${esc(r.id)}"><span class="rk">#${r.rank}</span><span class="nm">${face(r)}<span>${esc(r.name)}</span>${r.id===board.me&&r.name!=='You'?'<em>You</em>':''}</span><span class="wide">${r.w}</span><span class="wide">${r.eps}</span><strong>${r.n}</strong>${diffTag(pace(r.year).diff,on)}</button>`).join('');
+  $('inviteRow').innerHTML=store.kind==='shared'?'<button type="button" data-a="invite">Copy invite link</button><button type="button" class="line" data-a="mine">Open my card on another phone</button>':store.kind==='demo'?'':'<p class="soft">Friends show up here once the shared version is set up.</p>';
+  const top=rows.slice().sort((a,b)=>b.eps-a.eps)[0];$('epCard').hidden=!top?.eps;
+  if(top?.eps)$('topEps').innerHTML=`<div class="lead" style="--k:var(--cy)">${face(top,'big')}<div class="grow"><b>${esc(top.name)}</b><span class="soft">${top.year} finished</span></div><div class="num">${top.eps}<small>episodes</small></div></div>`;
+  const last=board.entries.filter(e=>e.finished).sort((a,b)=>a.finished<b.finished?1:a.finished>b.finished?-1:0).slice(0,5);
+  $('latest').innerHTML=last.map(e=>`<div class="it">${pic(e)}<div><b>${esc(e.title)}</b><span class="soft">${esc(nameOf(e.player))}</span></div><span class="soft">${nice(e.finished)}</span></div>`).join('')||'<p class="soft">The first stamp of the year shows up here.</p>';
 }
 document.addEventListener('error',e=>{if(e.target.tagName==='IMG'&&e.target.id!=='shareImg')e.target.remove()},true);
 
 /* ---------- search ---------- */
 let st,sn=0,results=[];
-const item=(t,i)=>{const h=have(t);return`<div class="it">${pic(t)}<div><b>${esc(t.title)}</b><span class="soft">${esc([t.fmt,t.year,len(t)].filter(Boolean).join(', '))}</span></div><div class="act"><button data-r="${i}" ${h?'disabled':''}>${h?'Added':'Add'}</button></div></div>`};
-const manual=q=>`<form class="manual" id="man"><p class="soft">Not listed? Add it yourself.</p><input id="mt" value="${esc(q)}" maxlength="200" aria-label="Title" required><input id="me" type="number" inputmode="numeric" min="1" max="5000" placeholder="Episodes" aria-label="Number of episodes" style="padding-inline:8px"><button class="ghost">Add this title</button></form>`;
+const item=(t,i)=>{const h=have(t);return`<div class="it">${pic(t)}<div><b>${esc(t.title)}</b><span class="soft">${esc([t.fmt,t.year,len(t)].filter(Boolean).join(', '))}</span></div><button type="button" data-r="${i}" ${h?'disabled':''}>${h?'Added':'Add'}</button></div>`};
+const manual=q=>`<form class="manual" id="man"><p class="soft">Not listed? Add it yourself.</p><input id="mt" value="${esc(q)}" maxlength="200" aria-label="Title" required><input id="me" type="number" inputmode="numeric" min="1" max="5000" placeholder="Episodes" aria-label="Number of episodes" style="padding-inline:8px"><button class="line">Add this title</button></form>`;
 async function search(){
   const q=$('q').value.trim(),n=++sn;if(q.length<2){$('found').innerHTML='';return}
   let msg='';results=PICKS.map(pick).filter(p=>slug(p.title).includes(slug(q)));
@@ -311,19 +382,20 @@ async function addPick(p){ // use AniList's cover when the title is an exact mat
 }
 
 /* ---------- buttons ---------- */
-$('play').addEventListener('click',async ev=>{
+$('play').addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(!b)return;
-  if(b.dataset.v!==undefined){view=b.dataset.v===board.me?'':b.dataset.v;draw();$('cardSec').scrollIntoView({block:'start'});return}
+  if(b.dataset.t)return go(b.dataset.t);
+  if(b.dataset.v!==undefined)return go('card',b.dataset.v===board.me?'':b.dataset.v);
+  if(b.dataset.p2){period=b.dataset.p2;return draw()}
   const a=b.dataset.a,e=mine().find(x=>x.key===b.closest('[data-k]')?.dataset.k);
-  if(a==='all'){all=true;draw()}
-  else if(a==='pick'){b.disabled=true;addPick(PICKS.map(pick).find(p=>p.key===b.closest('[data-p]').dataset.p))}
+  if(a==='pick'){b.disabled=true;addPick(PICKS.map(pick).find(p=>p.key===b.closest('[data-p]').dataset.p))}
   else if(a==='invite')copy(location.href.split('#')[0]+'#join-'+board.code,'Invite link copied');
   else if(a==='mine')copy(store.link(),'Private link copied. Open it on your other phone and keep it to yourself.');
   else if(e&&a==='up')step(e,1);else if(e&&a==='down')step(e,-1);else if(e&&a==='fin')finish(e);else if(e&&a==='drop')drop(e);
   else if(e&&a==='undone'){set(e.key,{...e,finished:null,done:e.eps?e.eps-1:e.done});toast(e.title+' is back in Watching now',()=>set(e.key,e))}
 });
 async function copy(t,ok){try{await navigator.clipboard.writeText(t);toast(ok)}catch{toast(t)}}
-$('back').onclick=()=>{view='';draw()};
+$('back').onclick=()=>go('race');
 $('shuffle').onclick=()=>{offset+=4;draw()};
 
 /* ---------- share image ---------- */
@@ -331,19 +403,19 @@ let blob;
 async function shareCard(){
   await document.fonts.ready;
   const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d'),f=finished(board.me),P=pace(f.length);
-  const big=s=>`400 ${s}px "Dela Gothic One",system-ui,sans-serif`,txt=s=>`700 ${s}px "Zen Maru Gothic",system-ui,sans-serif`;
-  x.fillStyle='#ffc2d4';x.fillRect(0,0,1080,1920);x.fillStyle='#23104a';x.textBaseline='alphabetic';
+  const big=s=>`400 ${s}px "Dela Gothic One",system-ui,sans-serif`,txt=s=>`600 ${s}px Lexend,system-ui,sans-serif`;
+  x.fillStyle='#0c0a10';x.fillRect(0,0,1080,1920);x.fillStyle='#f7f3fb';x.textBaseline='alphabetic';
   x.font=big(54);x.fillText('100 anime in 2027',80,190);
   x.font=big(250);x.fillText(f.length,72,460);const w=x.measureText(String(f.length)).width;x.font=big(64);x.fillText('of 100',72+w+28,460);
   const line=P.phase==='before'?'Starts 1 January':f.length>=GOAL?'All 100 done':P.phase==='after'?'Final score':P.diff===0?'On pace':Math.abs(P.diff)+(P.diff>0?' ahead of pace':' behind pace');
-  x.fillStyle=P.diff<0?'#d3123a':'#23104a';x.font=txt(52);x.fillText(line,80,550);
-  const X=80,Y=620,S=92,H=100;x.fillStyle='#23104a';x.fillRect(X+14,Y+14,920,1000);x.fillStyle='#fff';x.fillRect(X,Y,920,1000);x.lineWidth=5;x.strokeStyle='#23104a';x.strokeRect(X,Y,920,1000);
+  x.fillStyle=P.diff<0?'#ff6fa8':'#45dcf2';x.font=txt(52);x.fillText(line,80,550);
+  const X=80,Y=620,S=92,H=100;x.fillStyle='#1d1923';x.beginPath();x.roundRect(X-24,Y-24,968,1048,48);x.fill();
   x.textAlign='center';x.textBaseline='middle';
   for(let i=0;i<GOAL;i++){const cx=X+S*(i%10)+S/2,cy=Y+H*Math.floor(i/10)+H/2,e=f[i];
     if(e){x.save();x.translate(cx,cy);x.rotate((hash(e.title)%24-12)*Math.PI/180);x.fillStyle=ink(e.title);x.beginPath();x.arc(0,0,40,0,7);x.fill();x.lineWidth=2.5;x.strokeStyle='#fff';x.beginPath();x.arc(0,0,35,0,7);x.stroke();x.fillStyle='#fff';x.font=big(28);x.fillText(i+1,0,2);x.restore()}
-    else{x.fillStyle='#8a7ba6';x.font=txt(26);x.fillText(i+1,cx,cy)}}
-  x.textAlign='left';x.textBaseline='alphabetic';x.fillStyle='#23104a';
-  const last=f.at(-1);if(last){x.font=txt(38);x.fillText('Latest stamp',80,1712);x.font=txt(50);let t=last.title;while(x.measureText(t).width>920)t=t.slice(0,-2).trimEnd()+'…';x.fillText(t,80,1776)}
+    else{x.fillStyle='#968ca4';x.font=txt(26);x.fillText(i+1,cx,cy)}}
+  x.textAlign='left';x.textBaseline='alphabetic';x.fillStyle='#ada4ba';
+  const last=f.at(-1);if(last){x.font=txt(38);x.fillText('Latest stamp',80,1724);x.fillStyle='#f7f3fb';x.font=txt(50);let t=last.title;while(x.measureText(t).width>920)t=t.slice(0,-2).trimEnd()+'…';x.fillText(t,80,1790)}
   blob=await new Promise(r=>c.toBlob(r,'image/png'));return blob;
 }
 $('shareBtn').onclick=async()=>{
@@ -362,14 +434,14 @@ $('shClose').onclick=()=>$('share').close();
 /* ---------- start ---------- */
 let real;
 function note(text,btn,fn){$('note').hidden=!text;$('noteText').textContent=text||'';$('noteBtn').textContent=btn||'';$('noteBtn').onclick=fn}
-const FOOT={shared:'Anime details and covers come from <a href="https://anilist.co">AniList</a>.',phone:'Saved in this browser only. Anime details come from <a href="https://anilist.co">AniList</a>.',demo:'Example data.'};
+const FOOT={shared:'Anime details and covers come from <a href="https://anilist.co">AniList</a>.',phone:'Saved in this browser only. Anime details come from <a href="https://anilist.co">AniList</a>.',demo:'Example players and dates.'};
 async function start(s){
-  store=s;view='';queue.clear();$('foot').innerHTML=FOOT[s.kind];$('load').hidden=false;$('load').textContent='Loading your card';$('gate').hidden=$('play').hidden=true;
+  store=s;view='';queue.clear();$('foot').innerHTML=FOOT[s.kind];$('load').hidden=false;$('load').textContent='Loading your card';$('gate').hidden=$('play').hidden=$('pills').hidden=true;tab=TABS.includes(location.hash.slice(1))?tab:'card';
   let ok;
   try{ok=await s.start(b=>{if(store!==s)return;board=b;if(!$('play').hidden)draw()})}
   catch(e){$('load').textContent=say(e);const b=document.createElement('button');b.textContent='Try again';b.style.display='block';b.style.marginTop='12px';b.onclick=()=>start(s);$('load').append(b);return}
   $('load').hidden=true;
-  if(ok){$('play').hidden=false;draw()}else{$('gate').hidden=false;$('gcodeWrap').hidden=!s.needCode}
+  if(ok){$('play').hidden=$('pills').hidden=false;if(!demo&&/^#join-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);draw()}else{$('gate').hidden=false;$('gcodeWrap').hidden=!s.needCode}
   if(!demo)note(ok&&pace(0).phase==='before'?'Want to see it mid-year?':'','See an example',showDemo);
 }
 function showDemo(){demo=true;start(sample()).then(()=>note('Example, as if it were 14 May 2027.','Back to my card',()=>{demo=false;note();start(real)}));scrollTo(0,0)}
