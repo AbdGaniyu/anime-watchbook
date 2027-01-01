@@ -4,105 +4,54 @@
 <meta charset="utf-8">
 <title>100 anime in 2027</title>
 <meta name="description" content="Finish 100 anime in 2027. Log episodes, fill a 100-square stamp card, keep pace and race your friends.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c0a10">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-title" content="100 anime">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Lexend:wght@300;400;600&display=swap">
-<style>
-:root{--bg:#0c0a10;--shell:#141118;--panel:#1d1923;--row:#141119;--line:#332c3d;--ink:#f7f3fb;--soft:#ada4ba;--cy:#45dcf2;--cyt:#12343c;--pk:#ff6fa8;--pkt:#421630;--dela:"Dela Gothic One","Lexend",system-ui,sans-serif}
-html{color-scheme:dark;background:var(--bg)}
-*{box-sizing:border-box;min-width:0}
-body{color-scheme:dark;margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p{margin:0}h2{font-size:20px;font-weight:600;line-height:1.25}h3{font-size:17px;font-weight:600;line-height:1.3}[hidden]{display:none!important}
-button,input{font:inherit;color:inherit}
-button{min-height:44px;padding:8px 18px;border:0;border-radius:99px;background:var(--cy);color:#06222a;font-weight:600;cursor:pointer;transition:transform .12s,background .12s}
-button:active{transform:scale(.96)}button:disabled{opacity:.4;cursor:default;transform:none}
-button.line{background:none;color:inherit;font-weight:400;box-shadow:inset 0 0 0 1.5px #6d6379}button.line:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
-button.text{background:none;color:var(--soft);font-weight:400;padding-inline:0;text-decoration:underline;text-underline-offset:4px}button.text:hover{color:var(--ink)}
-input{width:100%;min-height:48px;padding:8px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--row);font-size:16px}
-input::placeholder{color:var(--soft);opacity:1}:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
-svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.soft{color:var(--soft)}.row{display:flex;gap:12px;align-items:center}.grow{flex:1}.pan{background:var(--panel);border-radius:20px;padding:20px}.err{color:var(--pk)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><circle cx="17.25" cy="17.25" r="3.75"/></symbol>
 <symbol id="i-race" viewBox="0 0 24 24"><path d="M4 21v-7h5v7M9.500 21V5h5v16M15 21v-10h5v10M3 21h18"/></symbol>
+<symbol id="i-act" viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9h8M8 12.500h5"/></symbol>
 <symbol id="i-done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.300 2.800 2.800L16 9.500"/></symbol>
+<symbol id="i-stat" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.500 14-1.500 7 5-3 5 3-1.500-7"/></symbol>
 <symbol id="i-add" viewBox="0 0 24 24"><circle cx="9.500" cy="8" r="4"/><path d="M2.500 20c.5-4 3.300-6 7-6s6.500 2 7 6M19 7v6M16 10h6"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 </defs></svg>
 
-<style>
-#note{background:var(--cyt)}#note .row{padding:8px 16px;max-width:1360px;margin:auto}#note button{flex:none;min-height:40px}
-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px;max-width:1360px;margin:auto}
-h1{font:400 18px/1.1 var(--dela)}h1 span{color:var(--pk)}
-.logo{width:38px;height:38px;border-radius:50%;background:#d92455;box-shadow:inset 0 0 0 2px #d92455,inset 0 0 0 3.5px #fff;display:grid;place-items:center;font:400 11px/1 var(--dela);transform:rotate(-9deg);flex:none}
-#pills{display:flex;flex-wrap:wrap;gap:8px;order:3;width:100%}header>.row{flex:1}
-#meBtn{position:relative;padding:0;min-height:44px;width:44px;border-radius:50%;background:none;flex:none}#meBtn .av{width:44px;height:44px;font-size:15px}
-#meBtn u{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;background:var(--cy);color:#06222a;box-shadow:0 0 0 3px var(--bg);display:grid;place-items:center}#meBtn u svg{width:12px;height:12px;stroke-width:2.6}
-@media(min-width:640px){#pills{order:0;width:auto}}.pill{display:inline-flex;align-items:center;gap:7px;background:var(--panel);border-radius:99px;padding:6px 13px;color:var(--soft);font-size:14px}.pill b{color:var(--ink);font-weight:600}.pill.up b,.up{color:var(--cy)}.pill.dn b,.dn{color:var(--pk)}
-</style>
 <div id="note" hidden><div class="row"><span class="grow" id="noteText"></span><button id="noteBtn" type="button"></button></div></div>
-<header><div class="row"><span class="logo" aria-hidden="true">100</span><h1>100 anime in 2027</h1></div><div id="pills" hidden></div><button id="meBtn" type="button" aria-label="Your profile picture" hidden></button></header>
+<header><div class="row"><span class="logo" aria-hidden="true">100</span><h1>100 anime in 2027</h1></div><div id="pills" hidden></div><button id="meBtn" type="button" aria-label="Your profile" hidden></button><span id="net" role="status"></span></header>
 
-<style>
-#gate{max-width:480px;margin:12px auto 48px;display:grid;gap:16px}#gate h2{font:400 30px/1.1 var(--dela)}#gate label{display:grid;gap:6px}.wrap{padding-inline:16px}
-</style>
 <div class="wrap">
 <form id="gate" class="pan" hidden>
-  <h2>Pick a name and get your card</h2>
-  <p class="soft">Finish 100 anime between 1 January and 31 December 2027. A finished season or a film counts as one. Rewatches don't.</p>
-  <label>Your name<input id="gname" maxlength="24" autocomplete="nickname" required></label>
+  <h2 id="gtitle">Pick a name and get your card</h2>
+  <p class="soft" id="gintro"></p>
+  <label>Your name<input id="gname" maxlength="24" autocomplete="username" required></label>
   <label id="gcodeWrap">Invite code<input id="gcode" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
+  <label id="gpinWrap"><span id="gpinLabel">Choose a 6-digit PIN</span><input id="gpin" class="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"><span class="soft" id="gpinHelp">It gets you back in on another phone, or if your browser is cleared.</span></label>
   <p class="err" id="gerr" role="alert"></p>
-  <div class="row"><button id="gbtn">Get my card</button><button class="line" id="gdemo" type="button">See an example</button></div>
+  <button id="gbtn">Get my card</button>
+  <div class="row" style="flex-wrap:wrap;gap:0 20px"><button class="text" id="gmode" type="button">I already have a card</button><button class="text" id="gdemo" type="button">See an example</button></div>
 </form>
 <p id="load" style="padding:24px 0">Loading your card</p>
 </div>
 
-<style>
-#play{max-width:1360px;margin:auto}
-nav{position:fixed;inset:auto 0 0;z-index:5;display:flex;background:var(--shell);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
-nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;padding:6px;border-radius:14px;background:none;color:var(--soft);font-weight:400;font-size:13px}
-nav button[aria-current]{background:var(--panel);color:var(--ink);font-weight:600}nav button[aria-current] svg{color:var(--cy)}nav .inv{display:none}
-#stage{padding:4px 16px 110px}.view{display:grid;gap:16px;align-items:start}.col{display:grid;gap:16px;align-content:start}
-@media(min-width:1000px){#play{display:grid;grid-template-columns:212px minmax(0,1fr)}
-nav{position:sticky;top:0;inset:auto;align-self:start;flex-direction:column;gap:8px;border:0;background:none;padding:24px 16px}nav button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;min-height:46px;padding:8px 16px;border-radius:99px;font-size:15px}nav button:hover{color:var(--ink)}nav .inv{display:flex;margin-top:12px}
-#stage{background:var(--shell);border-radius:24px 0 0 0;padding:28px;min-height:calc(100vh - 72px)}.view{grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:20px}.col{gap:20px}}
-@media(min-width:1000px) and (max-width:1180px){.view{grid-template-columns:minmax(0,1.1fr) minmax(280px,1fr)}}
-@media(min-width:1361px){#stage{border-radius:24px 24px 0 0}}
-</style>
 <div id="play" hidden>
 <nav aria-label="Main">
   <button type="button" data-t="card"><svg class="i"><use href="#i-card"/></svg>My card</button>
   <button type="button" data-t="race"><svg class="i"><use href="#i-race"/></svg>The race</button>
+  <button type="button" data-t="activity"><svg class="i"><use href="#i-act"/></svg>Activity<span class="dot" id="unseen" hidden></span></button>
   <button type="button" data-t="finished"><svg class="i"><use href="#i-done"/></svg>Finished</button>
+  <button type="button" data-t="stats"><svg class="i"><use href="#i-stat"/></svg>Stats</button>
   <button type="button" class="line inv" data-a="invite"><svg class="i"><use href="#i-add"/></svg>Invite a friend</button>
 </nav>
 <div id="stage">
 
-<style>
-#score{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
-#count{white-space:nowrap;font:400 clamp(52px,15vw,76px)/.9 var(--dela)}#count small{font:400 16px/1 Lexend,system-ui,sans-serif;color:var(--soft);margin-left:8px}
-#pace{text-align:right;color:var(--soft);font-size:14px}#pace b{display:block;font-size:19px;font-weight:600;line-height:1.3;color:var(--ink)}#pace b.up{color:var(--cy)}#pace b.dn{color:var(--pk)}
-#stamps{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;background:var(--row);border-radius:16px;padding:8px}
-.s{aspect-ratio:1/1.08;display:grid;place-items:center;position:relative;border-radius:8px;font-size:13px;color:#968ca4;background:#1d192399}
-.s.on{background:none}.s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:7px}
-.s.on i{width:94%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:400 13px/1 var(--dela);background:var(--c);color:#fff;box-shadow:inset 0 0 0 2px var(--c),inset 0 0 0 3px #ffffffd9;transform:rotate(var(--r))}
-.s.today{box-shadow:0 0 0 2px var(--cy);color:var(--cy);background:var(--cyt);z-index:1;font-weight:600}
-.s.new i,.s.new img{animation:stamp .35s cubic-bezier(.2,.9,.3,1)}@keyframes stamp{from{transform:scale(2.2) rotate(-14deg);opacity:0}}
-#under{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
-#todayKey{font-size:14px}#todayKey::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--cyt);box-shadow:0 0 0 2px var(--cy);margin:0 10px -1px 3px}
-.list{display:grid;gap:6px;margin-top:14px}
-.it{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 12px 10px 10px;background:var(--row);border-radius:14px}
-.th{width:44px;height:58px;border-radius:9px;background:var(--c);color:#fff;display:grid;place-items:center;font:400 19px/1 var(--dela);overflow:hidden;position:relative}.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.it b{display:block;font-weight:600;line-height:1.3;overflow-wrap:anywhere}.it .soft{font-size:14px}.it button{padding-inline:16px}
-.bar{height:6px;border-radius:3px;background:var(--line);margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;background:var(--cy);border-radius:3px;transition:width .25s}
-.more{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 18px;padding-left:2px}.more button{font-size:14px;padding-inline:0;min-height:40px}
-#found:empty{display:none}.manual{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:8px;padding:10px 0 0}.manual p,.manual button{grid-column:1/-1}.manual p{font-size:14px}
-</style>
 <div class="view" id="v-card">
   <section id="cardSec" class="pan" aria-label="Stamp card">
     <div class="row" id="viewing" hidden style="margin-bottom:16px"><span id="viewFace"></span><h2 class="grow" id="viewName"></h2><button class="line" id="back" type="button">Back to the race</button></div>
@@ -111,419 +60,95 @@ nav{position:sticky;top:0;inset:auto;align-self:start;flex-direction:column;gap:
     <div id="under"><span class="soft" id="todayKey"></span><button class="line" id="shareBtn" type="button">Make a share image</button></div>
   </section>
   <div id="side" class="col">
-    <section class="pan"><h3>Add an anime</h3><input id="q" type="search" placeholder="Search a title" aria-label="Search a title" autocomplete="off" style="margin-top:12px"><div id="found" class="list" aria-live="polite"></div></section>
+    <section class="pan" id="setup" hidden><h3 id="setupTitle"></h3><p id="setupText"></p><div class="row"><button type="button" id="setupGo"></button><button type="button" class="text" id="setupNo">Not now</button></div></section>
+    <section class="pan"><div class="row"><h3 class="grow">Add an anime</h3><button class="text" type="button" id="impOpen">Import from AniList</button></div><input id="q" type="search" placeholder="Search a title" aria-label="Search a title" autocomplete="off" style="margin-top:8px"><div id="found" class="list" aria-live="polite"></div></section>
     <section class="pan"><h3>Watching now</h3><div id="watching" class="list"></div></section>
+    <section class="pan" id="wantSec"><h3>Want to watch</h3><div id="want" class="list"></div></section>
+    <section class="pan" id="recSec"><h3>Your friends loved these</h3><div id="recs" class="list"></div></section>
     <section id="pickSec" class="pan"><div class="row"><h3 class="grow">Quick finishes</h3><button class="text" id="shuffle" type="button">Show others</button></div><p class="soft" id="pickWhy"></p><div id="picks" class="list"></div></section>
   </div>
-  <section id="theirs" class="pan" hidden><h3>Finished</h3><div id="theirList" class="list"></div></section>
+  <div id="theirs" class="col" hidden>
+    <section class="pan" id="theirBadges"><h3>Badges</h3><div class="earned" id="theirEarned"></div></section>
+    <section class="pan"><h3>Watching now</h3><div id="theirWatch" class="list"></div></section>
+    <section class="pan"><h3>Finished</h3><div id="theirList" class="list"></div></section>
+  </div>
 </div>
 
-<style>
-.seg{display:flex;background:var(--panel);border-radius:99px;margin:16px 0;width:fit-content;max-width:100%}.seg button{background:none;color:var(--soft);font-weight:400;padding-inline:clamp(12px,3.6vw,18px);font-size:14px;white-space:nowrap}.seg button[aria-pressed=true]{background:var(--cy);color:#06222a;font-weight:600}
-.g{display:grid;grid-template-columns:32px minmax(0,1fr) 58px 56px;gap:6px;align-items:center;text-align:center;width:100%}
-.g>:nth-child(2){text-align:left}.wide{display:none}.th2{padding:0 14px 8px;font-size:13px;color:var(--soft)}
-.p{background:var(--row);color:var(--ink);border-radius:14px;padding:10px 14px;min-height:60px;font-weight:400;margin-top:6px}.p:hover{background:#221d2a}.p:active{transform:scale(.99)}
-.p.top{background:var(--cyt)}.p.top:hover{background:#174049}.p.me{background:var(--pkt)}.p.me:hover{background:#521c3c}
-.p .rk{font-weight:600;text-align:left}.p .rk::first-letter{font-weight:300}.p .nm{display:flex;align-items:center;gap:9px;font-weight:600}.p .nm span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.p em{font-style:normal;color:var(--pk);font-weight:600;font-size:14px}.p strong{font-weight:600;font-size:17px}
-.av{position:relative;overflow:hidden;width:34px;height:34px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-size:13px;font-weight:600;color:#fff;flex:none}.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.av.big{width:60px;height:60px;font-size:19px;box-shadow:0 0 0 3px var(--panel),0 0 0 5px var(--k)}
-.tri{display:inline-block;margin-left:6px;border:4.5px solid transparent;border-top:0;border-bottom:6px solid currentColor;vertical-align:2px}.dn .tri{transform:rotate(180deg)}
-.lead{display:flex;align-items:center;gap:18px;margin-top:18px}.lead b{font-size:19px;font-weight:600;display:block;overflow-wrap:anywhere}.lead .num{font-size:24px;font-weight:600;text-align:right;line-height:1.2;color:var(--k)}.lead .num small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
-@media(min-width:640px){.g{grid-template-columns:44px minmax(0,1fr) 68px 68px 68px 62px}.wide{display:block}}
-@media(max-width:359px){.g{grid-template-columns:30px minmax(0,1fr) 56px 54px}.p .av{display:none}}
-</style>
 <div class="view" id="v-race" hidden>
   <section><h2>The race</h2><p class="soft">Ranked by anime finished. Tap a player to see their card.</p>
     <div class="seg" role="group" aria-label="Period"><button type="button" data-p2="year">All year</button><button type="button" data-p2="month">This month</button><button type="button" data-p2="week">Last 7 days</button></div>
-    <div class="pan" style="padding:16px 10px 10px"><div class="g th2" aria-hidden="true"><span style="text-align:left">Rank</span><span>Player</span><span class="wide">Watching</span><span class="wide">Episodes</span><span>Finished</span><span>Pace</span></div><div id="race"></div></div>
+    <div class="pan" style="padding:16px 10px 10px"><div class="g th2" aria-hidden="true"><span style="text-align:left">Rank</span><span>Player</span><span class="wide">Watching</span><span class="wide">Hours</span><span>Finished</span><span>Pace</span></div><div id="race"></div></div>
     <div class="row" id="inviteRow" style="flex-wrap:wrap;margin-top:16px"></div>
   </section>
   <div class="col">
-    <section class="pan" id="epCard"><h3>Most episodes</h3><div id="topEps"></div></section>
-    <section class="pan"><h3>Latest stamps</h3><div id="latest" class="list"></div></section>
+    <section class="pan" id="chalSec"></section>
+    <section class="pan" id="epCard"><h3>Most time watched</h3><div id="topEps"></div></section>
   </div>
 </div>
 
-<style>
-#v-finished{display:block}#wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:18px}
-.ps{background:var(--panel);border-radius:16px;padding:8px 8px 4px;display:flex;flex-direction:column}.ps .th{width:100%;height:auto;aspect-ratio:3/4;font-size:52px;border-radius:10px}
-.ps .no{position:absolute;left:8px;top:8px;background:#0c0a10d9;border-radius:99px;padding:5px 9px;font:600 13px/1 Lexend,system-ui,sans-serif;z-index:1}
-.ps b{font-weight:600;line-height:1.3;margin:10px 4px 0;overflow-wrap:anywhere}.ps .soft{font-size:14px;margin:2px 4px auto}.ps button{margin:0 4px;align-self:flex-start;font-size:14px}
-</style>
-<div class="view" id="v-finished" hidden><h2>Finished</h2><p class="soft" id="doneSum"></p><div id="wall"></div></div>
+<div class="view" id="v-activity" hidden>
+  <section style="order:2"><h2>Activity</h2><div id="feed"></div></section>
+  <div class="col" style="order:1" id="recapCol"><section class="pan"><h3>The last 7 days</h3><p class="soft" id="recapText" style="margin-top:4px"></p><button type="button" id="recapBtn" style="margin-top:14px">Make a recap image</button></section></div>
+</div>
+
+<div class="view" id="v-finished" hidden><div class="row"><h2>Finished</h2><div class="seg" role="group" aria-label="Order" id="order"><button type="button" data-o="new">Newest</button><button type="button" data-o="top">Top rated</button></div></div><p class="soft" id="doneSum" style="margin-top:6px"></p><div id="wall"></div></div>
+
+<div class="view" id="v-stats" hidden>
+  <div class="col">
+    <section class="pan"><h2>Your numbers</h2><div class="figs" id="figs"></div></section>
+    <section class="pan"><h3>Finished each month</h3><div class="mo" id="mo" role="img"></div></section>
+    <section class="pan" id="geSec"><h3>Your top genres</h3><div id="ge"></div></section>
+  </div>
+  <div class="col">
+    <section class="pan" id="wrapCard"><h3 id="wrapTitle"></h3><p id="wrapText"></p><button type="button" id="wrapOpen">Play it</button></section>
+    <section class="pan"><div class="row"><h3 class="grow">Badges</h3><span class="soft" id="bdN"></span></div><div class="bd" id="bd"></div></section>
+  </div>
+</div>
 
 <p id="foot" class="soft" style="margin-top:28px;font-size:14px"></p>
 </div>
 </div>
 
-<style>
-#foot a{color:inherit}
-#toast{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:520px;margin:auto;background:var(--ink);color:#1a1520;border-radius:16px;padding:6px 18px;min-height:56px;font-weight:600;z-index:9;box-shadow:0 10px 30px #000a}
-#toast button{color:inherit;font-weight:600;flex:none}
-dialog{border:1px solid var(--line);border-radius:22px;background:var(--panel);color:var(--ink);padding:18px;width:min(420px,calc(100vw - 32px));max-height:92vh}dialog::backdrop{background:#000b}
-#shareImg{width:100%;max-height:60vh;object-fit:contain;display:block;margin:14px 0;border-radius:12px}
-@media(min-width:1000px){#toast{bottom:24px}}
-</style>
 <div id="toast" class="row" role="status" hidden><span class="grow" id="toastText"></span><button class="text" id="undo" type="button">Undo</button></div>
-<style>
-#prof .c{display:grid;justify-items:center;gap:14px;margin:18px 0 6px}#profNow .av{width:200px;height:200px;font-size:60px}
-#crop{width:240px;height:240px;border-radius:50%;touch-action:none;cursor:grab;background:var(--row);box-shadow:0 0 0 3px var(--panel),0 0 0 5px var(--cy)}#crop:active{cursor:grabbing}
-#zoom{min-height:44px;padding:0;border:0;background:none;accent-color:var(--cy)}#prof .b{display:grid;gap:8px;margin-top:12px}#prof .b .text{justify-self:center}
-</style>
-<dialog id="prof" aria-label="Your profile picture"><div class="row"><h2 class="grow">Profile picture</h2><button class="line" id="prClose" type="button">Close</button></div>
-<div class="c"><div id="profNow"></div><canvas id="crop" width="480" height="480" tabindex="0" aria-label="Your photo. Drag, or use the arrow keys, to move it." hidden></canvas><label id="zoomWrap" class="soft" style="width:240px" hidden>Zoom<input id="zoom" type="range" min="1" max="4" step="0.01" value="1"></label><p class="soft" id="prHint" style="text-align:center" role="status"></p></div>
-<input id="prFile" type="file" accept="image/*" hidden aria-label="Choose a photo">
-<div class="b"><button id="prSave" type="button" hidden>Save picture</button><button id="prPick" type="button">Choose a photo</button><button id="prDrop" class="text" type="button">Remove picture</button></div></dialog>
-<dialog id="share" aria-label="Share image"><div class="row"><h2 class="grow">Share your card</h2><button class="line" id="shClose" type="button">Close</button></div><img id="shareImg" alt="Your progress card"><p class="soft" id="shHint"></p><button id="shSave" type="button" style="width:100%;margin-top:12px">Share</button></dialog>
+
+<dialog id="rate" aria-labelledby="rtTitle"><div class="row"><h2 class="grow" id="rtTitle"></h2><button class="line" id="rtClose" type="button">Skip</button></div>
+  <div id="rtItem" style="margin-top:14px"></div>
+  <fieldset class="ten" id="ten"><legend>Your rating out of 10</legend></fieldset>
+  <label class="f">One line about it<textarea id="rtText" maxlength="200" placeholder="Optional. Your friends will see it."></textarea></label>
+  <label class="f">Finished on<input id="rtDate" type="date"></label>
+  <p class="err" id="rtErr" role="alert"></p>
+  <div class="b"><button id="rtSave" type="button">Save</button><button class="text" id="rtUndo" type="button">Take this stamp off</button></div></dialog>
+
+<dialog id="prof" aria-label="Your profile"><div class="row"><h2 class="grow" id="prName"></h2><button class="line" id="prClose" type="button">Close</button></div>
+  <div class="c"><div id="profNow"></div><canvas id="crop" width="480" height="480" tabindex="0" aria-label="Your photo. Drag, or use the arrow keys, to move it." hidden></canvas><label id="zoomWrap" class="soft" style="width:240px" hidden>Zoom<input id="zoom" type="range" min="1" max="4" step="0.01" value="1"></label><p class="soft" id="prHint" style="text-align:center" role="status"></p></div>
+  <input id="prFile" type="file" accept="image/*" hidden aria-label="Choose a photo">
+  <div class="b"><button id="prSave" type="button" hidden>Save picture</button><button id="prPick" type="button">Choose a photo</button><button id="prDrop" class="text" type="button">Remove picture</button></div>
+  <div class="opts" id="opts">
+    <button type="button" data-do="pin"><div>PIN<span>Sign in on another phone with your name and PIN</span></div><em id="oPin"></em></button>
+    <button type="button" data-do="install"><div>Put it on your home screen<span>Opens like an app, even on a bad connection</span></div></button>
+    <button type="button" data-do="import"><div>Import from AniList<span>Bring in what you've already logged there</span></div></button>
+    <button type="button" data-do="link"><div>Copy my private link<span>Opens your card on another phone. Keep it to yourself.</span></div></button>
+  </div></dialog>
+
+<dialog id="pinD" aria-labelledby="pdTitle"><form id="pdForm"><div class="row"><h2 class="grow" id="pdTitle">Set your PIN</h2><button class="line" type="button" data-close>Close</button></div>
+  <p class="soft" style="margin-top:10px">With your name, the invite code and this PIN, you can open your card on any phone.</p>
+  <input id="pdUser" autocomplete="username" hidden>
+  <label class="f">6-digit PIN<input id="pdPin" class="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" required></label>
+  <p class="err" id="pdErr" role="alert"></p><div class="b"><button>Save PIN</button></div></form></dialog>
+
+<dialog id="inst" aria-labelledby="inTitle"><div class="row"><h2 class="grow" id="inTitle">Put it on your home screen</h2><button class="line" type="button" data-close>Close</button></div><div id="inText" style="margin-top:14px;display:grid;gap:10px"></div><div class="b"><button type="button" id="inGo" hidden>Install</button></div></dialog>
+
+<dialog id="imp" aria-labelledby="imTitle"><form id="imForm"><div class="row"><h2 class="grow" id="imTitle">Import from AniList</h2><button class="line" type="button" data-close>Close</button></div>
+  <label class="f">Your AniList username<input id="imUser" autocapitalize="off" autocomplete="off" spellcheck="false" required></label>
+  <p class="soft" id="imHelp" style="margin-top:8px">Your list needs to be public on AniList. Nothing is changed there.</p>
+  <div id="imFound" aria-live="polite"></div><p class="err" id="imErr" role="alert"></p>
+  <div class="b"><button id="imGo">Find my list</button></div></form></dialog>
+
+<dialog id="share" aria-labelledby="shTitle"><div class="row"><h2 class="grow" id="shTitle"></h2><button class="line" id="shClose" type="button">Close</button></div><img id="shareImg" alt=""><p class="soft" id="shHint"></p><button id="shSave" type="button" style="width:100%;margin-top:12px">Share</button></dialog>
+
+<dialog id="wrap" aria-label="Your year"><div id="story"><div class="dots" id="dots"></div><div class="top"><span id="wrWho"></span><button type="button" id="wrClose">Close</button></div><div id="slide" aria-live="polite"></div><div class="nav"><button type="button" class="line" id="wrPrev">Back</button><button type="button" id="wrNext">Next</button></div></div></dialog>
 
 <script src="config.js"></script>
-<script>
-{
-const GOAL=100,YEAR=2027,$=i=>document.getElementById(i);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const INKS=['#d92455','#1a74c4','#8440cc','#bd4f12','#0b7f76'];
-const hash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
-const ink=s=>INKS[hash(s)%INKS.length];
-const mem=(k,v)=>{try{if(v===undefined)return localStorage.getItem('hundred.'+k);v===null?localStorage.removeItem('hundred.'+k):localStorage.setItem('hundred.'+k,v)}catch{return null}};
-
-/* ---------- dates and pace ---------- */
-let demo=false;
-const now=()=>demo?new Date(YEAR,4,14,20):new Date();
-const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const nice=s=>{const[y,m,d]=s.split('-');return new Date(y,m-1,d).toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
-function pace(count,d=now()){
-  const start=new Date(YEAR,0,1),day=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(YEAR,0,1))/864e5)+1;
-  if(day<1)return{phase:'before',days:1-day,due:0,diff:0};
-  const due=Math.floor(GOAL*Math.min(day,365)/365);
-  return{phase:day>365?'after':'on',day,left:Math.max(0,365-day+1),due,diff:count-due};
-}
-
-/* ---------- short picks: title, episodes, about how many minutes each, format ---------- */
-const PICKS=[['A Silent Voice',1,130,'Film'],['Your Name',1,107,'Film'],['Spirited Away',1,125,'Film'],['Perfect Blue',1,81,'Film'],['Akira',1,124,'Film'],['Paprika',1,90,'Film'],['Princess Mononoke',1,133,'Film'],['Wolf Children',1,117,'Film'],['Redline',1,102,'Film'],['Tokyo Godfathers',1,92,'Film'],['Summer Wars',1,114,'Film'],["Howl's Moving Castle",1,119,'Film'],['My Neighbor Totoro',1,86,'Film'],['Ghost in the Shell',1,83,'Film'],['Millennium Actress',1,87,'Film'],['Suzume',1,122,'Film'],['Look Back',1,58,'Film'],['Promare',1,111,'Film'],['The Garden of Words',1,46,'Film'],['5 Centimeters per Second',1,63,'Film'],['FLCL',6,25,'Series'],['Devilman Crybaby',10,25,'Series'],['Erased',12,23,'Series'],['Cyberpunk: Edgerunners',10,25,'Series'],['Death Parade',12,23,'Series'],['Angel Beats!',13,24,'Series'],['Ping Pong the Animation',11,23,'Series'],['Terror in Resonance',11,23,'Series'],['Anohana',11,23,'Series'],['Odd Taxi',13,23,'Series'],['Madoka Magica',12,24,'Series'],['Another',12,24,'Series'],['Vampire in the Garden',5,25,'Series'],['Hellsing Ultimate',10,50,'Series'],['Pluto',8,60,'Series'],['Kids on the Slope',12,23,'Series'],['Mob Psycho 100',12,24,'Series'],['Bakemonogatari',15,24,'Series'],['Baccano!',13,24,'Series'],['Cowboy Bebop',26,24,'Series']];
-const slug=t=>t.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'t'+hash(t).toString(36);
-const pick=([title,eps,mins,fmt])=>({key:slug(title),title,eps,mins,fmt,cover:''});
-const same=(a,b)=>slug(a)===slug(b);
-
-/* ---------- where the data lives ---------- */
-const cfg=window.HUNDRED||{};
-const fail=m=>Object.assign(new Error(m),{code:m});
-const MSG={BAD_CODE:"That invite code isn't right. Check it with whoever invited you.",NAME_TAKEN:'Someone in the group already has that name. Pick another.',BAD_NAME:'Use a name of 1 to 24 characters.',FULL:'This group is full.',BAD_DATE:'Only anime finished in 2027 count.'};
-const say=e=>MSG[e.code]||"Couldn't reach the shared card. Check your connection and try again.";
-
-function supa(){
-  let pics={};try{pics=JSON.parse(mem('pics'))||{}}catch{} // pictures are fetched once, then only when they change
-  const call=async(fn,body)=>{
-    const r=await fetch(cfg.url.replace(/\/+$/,'')+'/rest/v1/rpc/hundred_'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:cfg.key},body:JSON.stringify(body)});
-    const t=await r.text();let j=null;try{j=JSON.parse(t)}catch{}
-    if(!r.ok)throw fail(j?.message||'HTTP');return j;
-  };
-  const tok=()=>mem('token');
-  return{kind:'shared',needCode:true,
-    async start(cb){
-      if(!tok())return false;
-      const pull=async()=>{
-        const n=writes,b=await call('board',{p_token:tok()}),fill=()=>b.players.forEach(p=>p.pic=p.v&&pics[p.id]?.v===p.v?pics[p.id].src:'');
-        const show=()=>{fill();if(n===writes&&!busy)cb(b)};show();
-        const need=b.players.filter(p=>p.v&&!p.pic).map(p=>p.id);
-        if(need.length){for(const a of await call('avatars',{p_token:tok(),p_ids:need}))pics[a.id]={v:a.v,src:a.image};mem('pics',JSON.stringify(pics));show()}
-      };
-      this.pull=pull;
-      try{await pull()}catch(e){if(e.code==='BAD_TOKEN'){mem('token',null);return false}throw e}
-      if(!this.t){this.t=setInterval(()=>document.hidden||pull().catch(()=>{}),45e3);document.addEventListener('visibilitychange',()=>document.hidden||pull().catch(()=>{}))}
-      return true;
-    },
-    async join(name,code){const r=await call('join',{p_code:code,p_name:name});mem('token',r.token)},
-    put:e=>call('save',{p_token:tok(),p_entry:e}),
-    del:k=>call('remove',{p_token:tok(),p_key:k}),
-    setPic:src=>call('set_avatar',{p_token:tok(),p_image:src}),
-    link:()=>location.href.split('#')[0]+'#me-'+tok()};
-}
-function local(){
-  const read=()=>{try{return JSON.parse(mem('local'))}catch{return null}};let b=read(),cb;
-  const save=()=>mem('local',JSON.stringify(b));
-  return{kind:'phone',async start(f){cb=f;if(!b)return false;f(structuredClone(b));return true},
-    async join(name){b={me:'me',players:[{id:'me',name}],entries:[]};save()},
-    async setPic(pic){b.players[0].pic=pic;save()},
-    async put(e){b.entries=b.entries.filter(x=>x.key!==e.key).concat({...e,player:'me'});save()},
-    async del(k){b.entries=b.entries.filter(x=>x.key!==k);save()}};
-}
-function sample(){
-  const mk=(player,n,off)=>Array.from({length:n},(_,i)=>{const p=pick(PICKS[(i*7+off)%PICKS.length]);return{...p,player,done:p.eps,finished:iso(new Date(YEAR,0,3+Math.floor(i*128/n)))}});
-  const mine=mk('me',34,0),used=new Set(mine.map(e=>e.key)),rest=PICKS.map(pick).filter(p=>!used.has(p.key)&&p.eps>5).slice(0,2);
-  const b={me:'me',players:[{id:'me',name:'You'},{id:'a',name:'Player two'},{id:'b',name:'Player three'},{id:'c',name:'Player four'}],
-    entries:[...mine,...rest.map((p,i)=>({...p,player:'me',done:p.eps-1-i*4,finished:null})),...mk('a',39,3),...mk('b',28,5),...mk('c',12,9)]};
-  return{kind:'demo',async start(f){f(b);return true},async setPic(){},async put(){},async del(){}};
-}
-
-/* ---------- AniList search ---------- */
-const cache=new Map();
-const FMT={TV:'Series',TV_SHORT:'Series',MOVIE:'Film',OVA:'OVA',ONA:'Series',SPECIAL:'Special'};
-async function anilist(s){
-  const k=s.toLowerCase();if(cache.has(k))return cache.get(k);
-  const r=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({
-    query:'query($s:String){Page(perPage:8){media(search:$s,type:ANIME,isAdult:false,sort:SEARCH_MATCH){id title{romaji english} episodes duration format seasonYear coverImage{large}}}}',variables:{s}})});
-  if(r.status===429)throw fail('LIMIT');if(!r.ok)throw fail('HTTP');
-  const out=((await r.json()).data?.Page?.media||[]).filter(m=>m.format!=='MUSIC').map(m=>({key:'a'+m.id,title:m.title.english||m.title.romaji||'Untitled',alt:m.title.romaji||'',eps:m.episodes||null,mins:m.duration||null,fmt:FMT[m.format]||'',year:m.seasonYear,cover:m.coverImage?.large||''}));
-  cache.set(k,out);return out;
-}
-
-/* ---------- state ---------- */
-let store,board={me:'',players:[],entries:[]},view='',busy=0,writes=0,fresh='',offset=0;
-const mine=()=>board.entries.filter(e=>e.player===board.me);
-const finished=p=>board.entries.filter(e=>e.player===p&&e.finished).sort((a,b)=>a.finished<b.finished?-1:a.finished>b.finished?1:0);
-const have=t=>mine().find(e=>e.key===t.key||same(e.title,t.title)&&(!e.key.startsWith('a')||!t.key.startsWith('a')||!/^a\d+$/.test(e.key)||!/^a\d+$/.test(t.key)));
-const clean=({key,title,cover,fmt,eps,done,mins,finished})=>({key,title,cover:cover||'',fmt:fmt||'',eps:eps||null,done:done||0,mins:mins||null,finished:finished||null});
-
-/* One save at a time per title; quick taps are merged into the last one. */
-const queue=new Map();
-async function flush(key){
-  const q=queue.get(key);if(q.run)return;q.run=true;busy++;const store=q.store;
-  try{while(q.next!==undefined){const v=q.next;q.next=undefined;v===null?await store.del(key):await store.put(clean(v))}}
-  catch(e){q.next=undefined;toast(say(e));if(store.pull)store.pull().catch(()=>{})}
-  finally{q.run=false;busy--;writes++;if(store.pull&&!busy)store.pull().catch(()=>{})}
-}
-function set(key,val){
-  writes++;const i=board.entries.findIndex(e=>e.player===board.me&&e.key===key);
-  const list=board.entries.slice();
-  if(val===null){if(i>=0)list.splice(i,1)}else{const v={...clean(val),player:board.me};i>=0?list[i]=v:list.push(v)}
-  board={...board,entries:list};draw();
-  const q=queue.get(key)||{run:false};q.next=val;q.store=store;queue.set(key,q);flush(key);
-}
-let tt;
-function toast(text,undo){$('toastText').textContent=text;$('toast').hidden=false;$('undo').hidden=!undo;$('undo').onclick=()=>{$('toast').hidden=true;undo()};clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,undo?8000:5000)}
-
-const live=()=>pace(0).phase==='on';
-function add(t){
-  const h=have(t);if(h)return toast(h.finished?h.title+' is already on your card.':'You are already watching '+h.title+'.');
-  set(t.key,{...t,done:0,finished:null});$('q').value='';$('found').innerHTML='';toast('Added '+t.title,()=>set(t.key,null));
-}
-function step(e,n){
-  const done=Math.max(0,e.done+n);
-  if(e.eps&&done>=e.eps)return finish(e);
-  set(e.key,{...e,done});
-}
-function finish(e){
-  if(!live())return;const before={...e};fresh=e.key;
-  set(e.key,{...e,done:e.eps||e.done,finished:iso(now())});
-  toast('Stamped '+e.title+'. That makes '+finished(board.me).length+'.',()=>set(e.key,before));
-}
-function drop(e){set(e.key,null);toast('Removed '+e.title,()=>set(e.key,e))}
-
-/* ---------- drawing ---------- */
-const safe=u=>/^https:\/\//.test(u||'');
-const img=e=>safe(e.cover)?`<img src="${esc(e.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'';
-const pic=(e,x='')=>`<span class="th" style="--c:${ink(e.title)}">${esc([...e.title][0])}${img(e)}${x}</span>`;
-const len=e=>e.eps===1?(e.mins?`about ${e.mins} min`:'1 episode'):e.eps?`${e.eps} episodes`:'Episodes not known yet';
-const total=m=>m<60?m+' min':(m/60).toFixed(1).replace('.0','')+' h';
-const initials=n=>{const w=n.trim().split(/\s+/);return(w.length>1?[...w[0]][0]+[...w.at(-1)][0]:[...n].slice(0,2).join('')).toUpperCase()};
-const okPic=u=>/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(u||'');
-const me=()=>board.players.find(p=>p.id===board.me);
-const face=(p,big='')=>`<span class="av${big&&' big'}" style="--c:${ink(p.id+p.name)}" aria-hidden="true">${esc(initials(p.name))}${okPic(p.pic)?`<img src="${esc(p.pic)}" alt="">`:''}</span>`;
-const nameOf=id=>board.players.find(p=>p.id===id)?.name||'Someone';
-const TABS=['card','race','finished'];
-let tab=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'card',period='year';
-function go(t,who=''){tab=t;view=who;draw();scrollTo(0,0);if(!/^#(join|me)-/.test(location.hash))try{history.replaceState(null,'','#'+t)}catch{}}
-addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(TABS.includes(t)&&!$('play').hidden){tab=t;view='';draw()}});
-function since(p){const d=now();return p==='month'?iso(new Date(d.getFullYear(),d.getMonth(),1)):p==='week'?iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()-6)):''}
-function ranked(p='year'){
-  const from=since(p),rows=board.players.map(x=>{const all=board.entries.filter(e=>e.player===x.id),f=all.filter(e=>e.finished);
-    return{...x,year:f.length,n:f.filter(e=>e.finished>=from).length,w:all.length-f.length,eps:all.reduce((a,e)=>a+e.done,0)}}).sort((a,b)=>b.n-a.n||b.year-a.year);
-  rows.forEach(r=>r.rank=1+rows.filter(o=>o.n>r.n).length);return rows;
-}
-const diffTag=(d,on)=>!on?'<span class="soft">Not yet</span>':d===0?'<span>On it</span>':`<span class="${d>0?'up':'dn'}">${d>0?'+':'−'}${Math.abs(d)}<i class="tri"></i></span>`;
-
-function draw(){
-  const who=view||board.me,me=who===board.me,f=finished(who),P=pace(f.length),name=nameOf(who),on=P.phase==='on',all100=f.length>=GOAL;
-  for(const t of TABS)$('v-'+t).hidden=t!==tab;
-  document.querySelectorAll('[data-t]').forEach(b=>b.dataset.t===(me?tab:'race')?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
-  document.querySelector('nav .inv').hidden=store.kind!=='shared';
-  const R=ranked(),mineR=R.find(r=>r.id===board.me),mp=pace(mineR?.year||0);
-  $('pills').innerHTML=mineR?`<span class="pill"><b>${mineR.year}</b> finished</span>${mp.phase==='on'?`<span class="pill ${mp.diff<0?'dn':'up'}"><b>${mp.diff?Math.abs(mp.diff):'On'}</b> ${mp.diff<0?'behind':mp.diff>0?'ahead':'pace'}</span>`:''}${R.length>1&&mineR.year?`<span class="pill"><b>#${mineR.rank}</b> of ${R.length}</span>`:''}`:'';
-  const my=board.players.find(p=>p.id===board.me);$('meBtn').hidden=!my;if(my)$('meBtn').innerHTML=face(my)+(okPic(my.pic)?'':'<u><svg class="i"><use href="#i-plus"/></svg></u>');
-  if(tab==='card'){
-    $('viewFace').innerHTML=me?'':face(board.players.find(p=>p.id===who)||{id:who,name});$('viewing').hidden=me;$('viewName').textContent=name;$('shareBtn').hidden=!me;$('side').hidden=!me;$('theirs').hidden=me;
-    $('count').innerHTML=f.length+'<small>of 100</small>';
-    const d=Math.abs(P.diff),wk=on?(GOAL-f.length)/(P.left/7):0;
-    $('pace').innerHTML=P.phase==='before'?`<b>${P.days===1?'Starts tomorrow':'Starts in '+P.days+' days'}</b>${me?'Line up your first anime':'Warming up'}`
-      :all100?`<b class="up">All 100 done</b>${on?P.left+' days to spare':'Challenge complete'}`
-      :P.phase==='after'?`<b>2027 is over</b>${GOAL-f.length} short`
-      :`<b class="${P.diff<0?'dn':'up'}">${P.diff===0?'On pace':d+(P.diff>0?' ahead':' behind')}</b>${P.left} ${P.left===1?'day':'days'} left${P.left>=7?'<br>'+wk.toFixed(1).replace('.0','')+' a week to finish':''}`;
-    $('stamps').innerHTML=Array.from({length:GOAL},(_,i)=>{const e=f[i],t=on&&i+1===P.due?' today':'';
-      return e?`<div class="s on${t}${e.key===fresh?' new':''}" title="${esc(e.title)}"><i style="--c:${ink(e.title)};--r:${safe(e.cover)?0:hash(e.title)%24-12}deg">${i+1}</i>${img(e)}</div>`:`<div class="s${t}">${i+1}</div>`}).join('');
-    fresh='';
-    $('todayKey').hidden=!on||!P.due||all100;$('todayKey').textContent=me?'Where you should be today':'Today\'s target';
-    if(me)drawMine(P,on);else $('theirList').innerHTML=f.slice().reverse().map(e=>`<div class="it">${pic(e)}<div><b>${esc(e.title)}</b><span class="soft">${nice(e.finished)}</span></div></div>`).join('')||'<p class="soft">No stamps yet.</p>';
-  }
-  if(tab==='race')drawRace(on);
-  if(tab==='finished'){
-    const eps=f.reduce((a,e)=>a+e.done,0);
-    $('doneSum').textContent=f.length?`${f.length} finished, ${eps.toLocaleString('en-GB')} episodes watched along the way.`:P.phase==='before'?'Your first stamp lands here after 1 January.':'No stamps yet. Finish something on your card and it lands here.';
-    $('wall').innerHTML=f.map((e,i)=>`<div class="ps" data-k="${esc(e.key)}">${pic(e,`<span class="no">${i+1}</span>`)}<b>${esc(e.title)}</b><span class="soft">${esc([e.fmt,nice(e.finished)].filter(Boolean).join(', '))}</span><button class="text" type="button" data-a="undone" aria-label="Unstamp ${esc(e.title)}">Unstamp</button></div>`).reverse().join('');
-  }
-}
-function drawMine(P,can){
-  const w=mine().filter(e=>!e.finished).sort((a,b)=>((a.eps||99)-a.done)*(a.mins||24)-((b.eps||99)-b.done)*(b.mins||24));
-  $('watching').innerHTML=w.map(e=>`<div class="it" data-k="${esc(e.key)}">${pic(e)}<div><b>${esc(e.title)}</b><span class="soft">${e.eps===1?esc(len(e)):`${e.done} of ${e.eps||'?'} episodes`}</span>${e.eps>1?`<div class="bar"><i style="width:${100*e.done/e.eps}%"></i></div>`:''}</div>${e.eps===1?`<button type="button" data-a="fin" ${can?'':'disabled'}>Finished</button>`:`<button type="button" data-a="up" ${can?'':'disabled'} aria-label="One more episode of ${esc(e.title)}">+1</button>`}<div class="more">${e.eps!==1&&can?`${e.done?'<button type="button" class="text" data-a="down">Take one off</button>':''}<button type="button" class="text" data-a="fin">Finished it</button>`:''}<button type="button" class="text" data-a="drop">Remove</button></div></div>`).join('')
-    ||'<p class="soft">Nothing yet. Search a title above, or start with a quick finish below.</p>';
-  if(w.length&&P.phase==='before')$('watching').insertAdjacentHTML('beforeend','<p class="soft">You can log episodes from 1 January.</p>');
-  const pool=PICKS.map(pick).filter(p=>!have(p)).sort((a,b)=>hash(a.title)-hash(b.title)),n=Math.min(4,pool.length);
-  const show=Array.from({length:n},(_,i)=>pool[(offset+i)%pool.length]).sort((a,b)=>a.eps*a.mins-b.eps*b.mins);
-  $('pickSec').hidden=!n||P.phase==='after';
-  $('pickWhy').textContent=P.phase==='on'&&P.diff<0?`You're ${-P.diff} behind. These are short.`:'Films and short series for busy weeks.';
-  $('picks').innerHTML=show.map(p=>`<div class="it" data-p="${esc(p.key)}">${pic(p)}<div><b>${esc(p.title)}</b><span class="soft">${p.eps===1?'Film':p.eps+' episodes'}, about ${total(p.eps*p.mins)}</span></div><button type="button" class="line" data-a="pick" aria-label="Add ${esc(p.title)}">Add</button></div>`).join('');
-}
-function drawRace(on){
-  const rows=ranked(period);
-  document.querySelectorAll('[data-p2]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p2===period));
-  $('race').innerHTML=rows.map(r=>`<button type="button" class="g p${r.id===board.me?' me':r.rank<=3&&r.n?' top':''}" data-v="${esc(r.id)}"><span class="rk">#${r.rank}</span><span class="nm">${face(r)}<span>${esc(r.name)}</span>${r.id===board.me&&r.name!=='You'?'<em>You</em>':''}</span><span class="wide">${r.w}</span><span class="wide">${r.eps}</span><strong>${r.n}</strong>${diffTag(pace(r.year).diff,on)}</button>`).join('');
-  $('inviteRow').innerHTML=store.kind==='shared'?'<button type="button" data-a="invite">Copy invite link</button><button type="button" class="line" data-a="mine">Open my card on another phone</button>':store.kind==='demo'?'':'<p class="soft">Friends show up here once the shared version is set up.</p>';
-  const top=rows.slice().sort((a,b)=>b.eps-a.eps)[0];$('epCard').hidden=!top?.eps;
-  if(top?.eps)$('topEps').innerHTML=`<div class="lead" style="--k:var(--cy)">${face(top,'big')}<div class="grow"><b>${esc(top.name)}</b><span class="soft">${top.year} finished</span></div><div class="num">${top.eps}<small>episodes</small></div></div>`;
-  const last=board.entries.filter(e=>e.finished).sort((a,b)=>a.finished<b.finished?1:a.finished>b.finished?-1:0).slice(0,5);
-  $('latest').innerHTML=last.map(e=>`<div class="it">${pic(e)}<div><b>${esc(e.title)}</b><span class="soft">${esc(nameOf(e.player))}</span></div><span class="soft">${nice(e.finished)}</span></div>`).join('')||'<p class="soft">The first stamp of the year shows up here.</p>';
-}
-document.addEventListener('error',e=>{if(e.target.tagName==='IMG'&&e.target.id!=='shareImg')e.target.remove()},true);
-
-/* ---------- search ---------- */
-let st,sn=0,results=[];
-const item=(t,i)=>{const h=have(t);return`<div class="it">${pic(t)}<div><b>${esc(t.title)}</b><span class="soft">${esc([t.fmt,t.year,len(t)].filter(Boolean).join(', '))}</span></div><button type="button" data-r="${i}" ${h?'disabled':''}>${h?'Added':'Add'}</button></div>`};
-const manual=q=>`<form class="manual" id="man"><p class="soft">Not listed? Add it yourself.</p><input id="mt" value="${esc(q)}" maxlength="200" aria-label="Title" required><input id="me" type="number" inputmode="numeric" min="1" max="5000" placeholder="Episodes" aria-label="Number of episodes" style="padding-inline:8px"><button class="line">Add this title</button></form>`;
-async function search(){
-  const q=$('q').value.trim(),n=++sn;if(q.length<2){$('found').innerHTML='';return}
-  let msg='';results=PICKS.map(pick).filter(p=>slug(p.title).includes(slug(q)));
-  if(store.kind==='shared'||store.kind==='phone')try{
-    if(!results.length)$('found').innerHTML='<p class="soft" style="padding:12px 0">Searching</p>';
-    results=await anilist(q);
-  }catch(e){msg=e.code==='LIMIT'?'Too many searches at once. Try again in a minute, or add it yourself.':"Couldn't reach AniList. You can still add it yourself."}
-  if(n!==sn)return;
-  $('found').innerHTML=(msg?`<p class="err" style="padding-top:12px">${msg}</p>`:'')+results.map(item).join('')+manual(q);
-}
-$('q').addEventListener('input',()=>{clearTimeout(st);st=setTimeout(search,450)});
-$('found').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)add(results[b.dataset.r])});
-$('found').addEventListener('submit',e=>{e.preventDefault();const t=$('mt').value.trim(),n=parseInt($('me').value,10);if(t)add({key:slug(t),title:t,eps:n>0?n:null,mins:null,fmt:'',cover:''})});
-async function addPick(p){ // use AniList's cover when the title is an exact match
-  if(store.kind==='shared'||store.kind==='phone')try{const m=(await anilist(p.title)).find(x=>(same(x.title,p.title)||same(x.alt,p.title))&&x.eps===p.eps);if(m)p=m}catch{}
-  add(p);
-}
-
-/* ---------- buttons ---------- */
-$('play').addEventListener('click',ev=>{
-  const b=ev.target.closest('button');if(!b)return;
-  if(b.dataset.t)return go(b.dataset.t);
-  if(b.dataset.v!==undefined)return go('card',b.dataset.v===board.me?'':b.dataset.v);
-  if(b.dataset.p2){period=b.dataset.p2;return draw()}
-  const a=b.dataset.a,e=mine().find(x=>x.key===b.closest('[data-k]')?.dataset.k);
-  if(a==='pick'){b.disabled=true;addPick(PICKS.map(pick).find(p=>p.key===b.closest('[data-p]').dataset.p))}
-  else if(a==='invite')copy(location.href.split('#')[0]+'#join-'+board.code,'Invite link copied');
-  else if(a==='mine')copy(store.link(),'Private link copied. Open it on your other phone and keep it to yourself.');
-  else if(e&&a==='up')step(e,1);else if(e&&a==='down')step(e,-1);else if(e&&a==='fin')finish(e);else if(e&&a==='drop')drop(e);
-  else if(e&&a==='undone'){set(e.key,{...e,finished:null,done:e.eps?e.eps-1:e.done});toast(e.title+' is back in Watching now',()=>set(e.key,e))}
-});
-async function copy(t,ok){try{await navigator.clipboard.writeText(t);toast(ok)}catch{toast(t)}}
-$('back').onclick=()=>go('race');
-$('shuffle').onclick=()=>{offset+=4;draw()};
-
-/* ---------- share image ---------- */
-let blob;
-async function shareCard(){
-  await document.fonts.ready;
-  const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d'),f=finished(board.me),P=pace(f.length);
-  const big=s=>`400 ${s}px "Dela Gothic One",system-ui,sans-serif`,txt=s=>`600 ${s}px Lexend,system-ui,sans-serif`;
-  x.fillStyle='#0c0a10';x.fillRect(0,0,1080,1920);x.fillStyle='#f7f3fb';x.textBaseline='alphabetic';
-  x.font=big(54);x.fillText('100 anime in 2027',80,190);
-  x.font=big(250);x.fillText(f.length,72,460);const w=x.measureText(String(f.length)).width;x.font=big(64);x.fillText('of 100',72+w+28,460);
-  const line=P.phase==='before'?'Starts 1 January':f.length>=GOAL?'All 100 done':P.phase==='after'?'Final score':P.diff===0?'On pace':Math.abs(P.diff)+(P.diff>0?' ahead of pace':' behind pace');
-  x.fillStyle=P.diff<0?'#ff6fa8':'#45dcf2';x.font=txt(52);x.fillText(line,80,550);
-  const mp=me()?.pic;
-  if(okPic(mp)){const im=new Image();im.src=mp;try{await im.decode();x.save();x.beginPath();x.arc(904,250,96,0,7);x.clip();x.drawImage(im,808,154,192,192);x.restore();x.strokeStyle='#45dcf2';x.lineWidth=6;x.beginPath();x.arc(904,250,105,0,7);x.stroke()}catch{}}
-  const X=80,Y=620,S=92,H=100;x.fillStyle='#1d1923';x.beginPath();x.roundRect(X-24,Y-24,968,1048,48);x.fill();
-  x.textAlign='center';x.textBaseline='middle';
-  for(let i=0;i<GOAL;i++){const cx=X+S*(i%10)+S/2,cy=Y+H*Math.floor(i/10)+H/2,e=f[i];
-    if(e){x.save();x.translate(cx,cy);x.rotate((hash(e.title)%24-12)*Math.PI/180);x.fillStyle=ink(e.title);x.beginPath();x.arc(0,0,40,0,7);x.fill();x.lineWidth=2.5;x.strokeStyle='#fff';x.beginPath();x.arc(0,0,35,0,7);x.stroke();x.fillStyle='#fff';x.font=big(28);x.fillText(i+1,0,2);x.restore()}
-    else{x.fillStyle='#968ca4';x.font=txt(26);x.fillText(i+1,cx,cy)}}
-  x.textAlign='left';x.textBaseline='alphabetic';x.fillStyle='#ada4ba';
-  const last=f.at(-1);if(last){x.font=txt(38);x.fillText('Latest stamp',80,1724);x.fillStyle='#f7f3fb';x.font=txt(50);let t=last.title;while(x.measureText(t).width>920)t=t.slice(0,-2).trimEnd()+'…';x.fillText(t,80,1790)}
-  blob=await new Promise(r=>c.toBlob(r,'image/png'));return blob;
-}
-$('shareBtn').onclick=async()=>{
-  const b=await shareCard();if($('shareImg').src)URL.revokeObjectURL($('shareImg').src);$('shareImg').src=URL.createObjectURL(b);
-  $('shHint').textContent='Sized for WhatsApp Status.';
-  $('shSave').textContent=canShare()?'Share':'Save image';$('share').showModal();
-};
-const file=()=>new File([blob],'100-anime-in-2027.png',{type:'image/png'});
-const canShare=()=>{try{return !!navigator.canShare?.({files:[file()]})}catch{return false}};
-$('shSave').onclick=async()=>{
-  if(canShare())return navigator.share({files:[file()]}).catch(()=>{});
-  const a=document.createElement('a');a.href=$('shareImg').src;a.download=file().name;a.click();
-};
-$('shClose').onclick=()=>$('share').close();
-
-/* ---------- profile picture ---------- */
-let cr=null;const BOX=240;
-function profile(){ // shows the saved picture, or the photo being positioned
-  const p=me(),has=okPic(p?.pic);
-  $('profNow').hidden=!!cr;$('profNow').innerHTML=p?face(p):'';$('crop').hidden=$('zoomWrap').hidden=$('prSave').hidden=!cr;
-  $('prPick').textContent=cr||has?'Choose another photo':'Choose a photo';$('prPick').className=cr?'line':'';$('prDrop').hidden=!!cr||!has;
-  $('prHint').textContent=cr?'Drag to position it.':store.kind==='shared'?'Everyone in your group can see it.':'';
-  if(cr)cropTo($('crop'));
-}
-function cropTo(c){
-  const g=c.getContext('2d'),k=c.width/BOX,S=BOX/Math.min(cr.w,cr.h)*cr.z,mx=(cr.w*S-BOX)/2,my=(cr.h*S-BOX)/2;
-  cr.x=Math.max(-mx,Math.min(mx,cr.x));cr.y=Math.max(-my,Math.min(my,cr.y));
-  g.fillStyle='#1d1923';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.drawImage(cr.im,(cr.x-mx)*k,(cr.y-my)*k,cr.w*S*k,cr.h*S*k);
-}
-$('meBtn').onclick=()=>{cr=null;profile();$('prof').showModal()};
-$('prClose').onclick=()=>$('prof').close();
-$('prPick').onclick=()=>$('prFile').click();
-$('prFile').onchange=async e=>{
-  const f=e.target.files[0];e.target.value='';if(!f)return;
-  const url=URL.createObjectURL(f),im=new Image();im.src=url;
-  try{await im.decode();if(!im.naturalWidth)throw 0;const q=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight)),v=document.createElement('canvas');v.width=Math.max(1,im.naturalWidth*q);v.height=Math.max(1,im.naturalHeight*q);v.getContext('2d').drawImage(im,0,0,v.width,v.height);cr={im:v,w:v.width,h:v.height,z:1,x:0,y:0};$('zoom').value=1;profile()}
-  catch{profile();$('prHint').textContent="That file couldn't be opened as a photo. Try a JPG or PNG."}
-  finally{URL.revokeObjectURL(url)}
-};
-$('zoom').oninput=e=>{const z=+e.target.value;cr.x*=z/cr.z;cr.y*=z/cr.z;cr.z=z;cropTo($('crop'))};
-{let last=null;const c=$('crop');
-c.onpointerdown=e=>{last=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
-c.onpointermove=e=>{if(!last||!cr)return;cr.x+=e.clientX-last[0];cr.y+=e.clientY-last[1];last=[e.clientX,e.clientY];cropTo(c)};
-c.onpointerup=c.onpointercancel=()=>last=null;
-c.onkeydown=e=>{const d={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[e.key];if(d&&cr){e.preventDefault();cr.x+=d[0];cr.y+=d[1];cropTo(c)}}}
-async function savePic(src,done){
-  const s=store,b=[$('prSave'),$('prDrop'),$('prPick')];b.forEach(x=>x.disabled=true);busy++;writes++;
-  try{await s.setPic(src);if(store===s)board={...board,players:board.players.map(p=>p.id===board.me?{...p,pic:src}:p)};cr=null;$('prof').close();draw();toast(done)}
-  catch(e){$('prHint').textContent="Couldn't save your picture. Check your connection and try again."}
-  finally{busy--;writes++;b.forEach(x=>x.disabled=false);if(s.pull)s.pull().catch(()=>{})}
-}
-$('prSave').onclick=()=>{const c=document.createElement('canvas');c.width=c.height=192;cropTo(c);savePic(c.toDataURL('image/jpeg',.82),'Picture saved')};
-$('prDrop').onclick=()=>savePic('','Picture removed');
-
-/* ---------- start ---------- */
-let real;
-function note(text,btn,fn){$('note').hidden=!text;$('noteText').textContent=text||'';$('noteBtn').textContent=btn||'';$('noteBtn').onclick=fn}
-const FOOT={shared:'Anime details and covers come from <a href="https://anilist.co">AniList</a>.',phone:'Saved in this browser only. Anime details come from <a href="https://anilist.co">AniList</a>.',demo:'Example players and dates.'};
-async function start(s){
-  store=s;view='';queue.clear();$('foot').innerHTML=FOOT[s.kind];$('load').hidden=false;$('load').textContent='Loading your card';$('gate').hidden=$('play').hidden=$('pills').hidden=$('meBtn').hidden=true;tab=TABS.includes(location.hash.slice(1))?tab:'card';
-  let ok;
-  try{ok=await s.start(b=>{if(store!==s)return;board=b;if(!$('play').hidden)draw()})}
-  catch(e){$('load').textContent=say(e);const b=document.createElement('button');b.textContent='Try again';b.style.display='block';b.style.marginTop='12px';b.onclick=()=>start(s);$('load').append(b);return}
-  $('load').hidden=true;
-  if(ok){$('play').hidden=$('pills').hidden=false;if(!demo&&/^#join-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);draw()}else{$('gate').hidden=false;$('gcodeWrap').hidden=!s.needCode}
-  if(!demo)note(ok&&pace(0).phase==='before'?'Want to see it mid-year?':'','See an example',showDemo);
-}
-function showDemo(){demo=true;start(sample()).then(()=>note('Example, as if it were 14 May 2027.','Back to my card',()=>{demo=false;note();start(real)}));scrollTo(0,0)}
-$('gdemo').onclick=showDemo;
-$('gate').addEventListener('submit',async e=>{
-  e.preventDefault();const n=$('gname').value.trim();if(!n)return;$('gbtn').disabled=true;$('gerr').textContent='';
-  try{await store.join(n,$('gcode').value.trim());await start(store)}catch(x){$('gerr').textContent=say(x)}finally{$('gbtn').disabled=false}
-});
-(async()=>{
-  const h=location.hash.slice(1);
-  if(h.startsWith('join-'))$('gcode').value=h.slice(5);
-  if(cfg.url&&cfg.key){if(/^me-[a-f0-9]{64}$/.test(h)){mem('token',h.slice(3));history.replaceState(null,'',location.pathname)}real=supa()}
-  else real=local();
-  start(real);
-  let day=iso(new Date());setInterval(()=>{const d=iso(new Date());if(d!==day&&!$('play').hidden){day=d;note(demo?$('noteText').textContent:'',$('noteBtn').textContent,$('noteBtn').onclick);draw()}},30e3);
-})();
-}
-</script>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>
